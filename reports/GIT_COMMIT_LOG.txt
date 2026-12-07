@@ -1,3 +1,5 @@
+65c23a1 2026-12-07T10:27:26+07:00 23120040 <anhminsen111@gmail.com> Remove obsolete student adoption metadata from cases
+47bde3c 2026-12-07T10:25:15+07:00 23120040 <anhminsen111@gmail.com> Refresh HW06 commit log
 a833454 2026-12-07T10:25:15+07:00 23120040 <anhminsen111@gmail.com> Remove obsolete HW06 case adoption prompts
 159b1df 2026-12-07T10:20:11+07:00 23120040 <anhminsen111@gmail.com> Refresh HW06 submission commit history
 3f7532f 2026-12-07T10:20:01+07:00 23120040 <anhminsen111@gmail.com> Align HW06 submission documents with HW05 template
