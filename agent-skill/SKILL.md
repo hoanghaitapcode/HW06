@@ -20,7 +20,7 @@ Collect the endpoint method and path, specification, authentication and role rul
 5. Add response contract checks for status, content type, required keys, value types, and side effects. Give each case one primary, deterministic oracle.
 6. Produce at least 35 proposed cases for an assignment endpoint. Mark any case that depends on unspecified behavior as INCOMPLETE and explain what must be clarified.
 7. Audit each generated case as VALID, INVALID, or INCOMPLETE. For INVALID cases, state the defect and rewrite the corrected case. For INCOMPLETE cases, state the missing oracle or fixture.
-8. Reserve at least five cases per endpoint for student review. Present these as prompts until the student changes or adopts them; never claim they are student-authored without their confirmation.
+8. Distinguish AI-generated cases from user-authored cases. Follow any human-contribution requirement stated in the assignment, and do not claim authorship without evidence.
 9. Export machine-readable cases and a readable audit table. Validate counts, unique IDs, requirement traceability, and consistency between expected results and the collection.
 10. Run the collection only against the authorized SUT. Record command, timestamp, environment, result files, failures, and any actual bug evidence separately from test-design expectations.
 

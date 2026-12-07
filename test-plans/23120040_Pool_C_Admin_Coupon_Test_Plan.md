@@ -12,6 +12,6 @@ Valid percent/fixed coupons; uniqueness; missing/empty fields; allowed type valu
 
 The full Newman run had 35 cases for this endpoint. A valid non-admin token received 200 and created a coupon (admin_coupon-024), contrary to FR-12 and SEC-03. Required-field and domain-value checks were not enforced; duplicate code returned 500 instead of a controlled validation response.
 
-## Human audit
+## Result interpretation
 
-The specification does not state a code-length maximum or exact HTTP code for each validation failure. Review those oracles before filing. The student must finish the case audit and personally edit/adopt five student-origin candidates.
+The specification does not state a code-length maximum or exact HTTP code for each validation failure. Those status-code expectations are treated as exploratory; the required-field and role-access outcomes are assessed against the stated requirements.
