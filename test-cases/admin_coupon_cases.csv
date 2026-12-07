@@ -1,36 +1,36 @@
-case_id,pool,api,endpoint,title,tag,actor,expected_status,audit_status,origin
-"admin_coupon-001","C","admin_coupon","POST /api/admin/coupons","Admin creates valid percent coupon","Functional","admin","200","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-002","C","admin_coupon","POST /api/admin/coupons","Admin creates valid fixed coupon","Functional","admin","200","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-003","C","admin_coupon","POST /api/admin/coupons","Missing code rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-004","C","admin_coupon","POST /api/admin/coupons","Empty code rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-005","C","admin_coupon","POST /api/admin/coupons","Duplicate code rejected","Functional","admin","409","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-006","C","admin_coupon","POST /api/admin/coupons","Missing type rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-007","C","admin_coupon","POST /api/admin/coupons","Unsupported type rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-008","C","admin_coupon","POST /api/admin/coupons","Missing discount value rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-009","C","admin_coupon","POST /api/admin/coupons","Zero discount rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-010","C","admin_coupon","POST /api/admin/coupons","Negative discount rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-011","C","admin_coupon","POST /api/admin/coupons","Percent discount above 100 rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-012","C","admin_coupon","POST /api/admin/coupons","Fractional discount rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-013","C","admin_coupon","POST /api/admin/coupons","Missing minimum order rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-014","C","admin_coupon","POST /api/admin/coupons","Negative minimum order rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-015","C","admin_coupon","POST /api/admin/coupons","Missing expiry rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-016","C","admin_coupon","POST /api/admin/coupons","Malformed expiry rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-017","C","admin_coupon","POST /api/admin/coupons","Past expiry rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-018","C","admin_coupon","POST /api/admin/coupons","Missing per-user usage cap rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-019","C","admin_coupon","POST /api/admin/coupons","Zero per-user usage cap rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-020","C","admin_coupon","POST /api/admin/coupons","Negative per-user usage cap rejected","Functional","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-021","C","admin_coupon","POST /api/admin/coupons","Unauthenticated admin coupon create rejected","SEC-02","none","401","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-022","C","admin_coupon","POST /api/admin/coupons","Malformed JWT rejected","SEC-02","invalid","403","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-023","C","admin_coupon","POST /api/admin/coupons","Expired JWT rejected","SEC-02","expired","403","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-024","C","admin_coupon","POST /api/admin/coupons","Non-admin user token rejected","SEC-03","user","403","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-025","C","admin_coupon","POST /api/admin/coupons","SQL injection in coupon code treated as literal","SEC-05","admin","200","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-026","C","admin_coupon","POST /api/admin/coupons","HTML-like coupon code does not execute","SEC-04","admin","200","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-027","C","admin_coupon","POST /api/admin/coupons","Extra role field does not change caller role","SEC-03","admin","200","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-028","C","admin_coupon","POST /api/admin/coupons","Null request body rejected","Schema","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-029","C","admin_coupon","POST /api/admin/coupons","Array request body rejected","Schema","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-030","C","admin_coupon","POST /api/admin/coupons","Numeric coupon code rejected","Schema","admin","400","VALID (AI preliminary)","AI-generated; student audit required"
-"admin_coupon-031","C","admin_coupon","POST /api/admin/coupons","Student review candidate: lower expiry boundary","Boundary","admin","400","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"admin_coupon-032","C","admin_coupon","POST /api/admin/coupons","Student review candidate: max percent 100 is accepted","Boundary","admin","200","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"admin_coupon-033","C","admin_coupon","POST /api/admin/coupons","Student review candidate: very long code is rejected","Boundary","admin","400","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"admin_coupon-034","C","admin_coupon","POST /api/admin/coupons","Student review candidate: malformed extreme values rejected","Boundary","admin","400","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"admin_coupon-035","C","admin_coupon","POST /api/admin/coupons","Student review candidate: coupon code cannot impersonate ownership","SEC-03","admin","200","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
+﻿case_id,pool,api,endpoint,title,tag,actor,expected_status,audit_status,origin
+admin_coupon-001,C,admin_coupon,POST /api/admin/coupons,Admin creates valid percent coupon,Functional,admin,200,VALID (AI preliminary),AI-generated
+admin_coupon-002,C,admin_coupon,POST /api/admin/coupons,Admin creates valid fixed coupon,Functional,admin,200,VALID (AI preliminary),AI-generated
+admin_coupon-003,C,admin_coupon,POST /api/admin/coupons,Missing code rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-004,C,admin_coupon,POST /api/admin/coupons,Empty code rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-005,C,admin_coupon,POST /api/admin/coupons,Duplicate code rejected,Functional,admin,409,VALID (AI preliminary),AI-generated
+admin_coupon-006,C,admin_coupon,POST /api/admin/coupons,Missing type rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-007,C,admin_coupon,POST /api/admin/coupons,Unsupported type rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-008,C,admin_coupon,POST /api/admin/coupons,Missing discount value rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-009,C,admin_coupon,POST /api/admin/coupons,Zero discount rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-010,C,admin_coupon,POST /api/admin/coupons,Negative discount rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-011,C,admin_coupon,POST /api/admin/coupons,Percent discount above 100 rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-012,C,admin_coupon,POST /api/admin/coupons,Fractional discount rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-013,C,admin_coupon,POST /api/admin/coupons,Missing minimum order rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-014,C,admin_coupon,POST /api/admin/coupons,Negative minimum order rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-015,C,admin_coupon,POST /api/admin/coupons,Missing expiry rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-016,C,admin_coupon,POST /api/admin/coupons,Malformed expiry rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-017,C,admin_coupon,POST /api/admin/coupons,Past expiry rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-018,C,admin_coupon,POST /api/admin/coupons,Missing per-user usage cap rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-019,C,admin_coupon,POST /api/admin/coupons,Zero per-user usage cap rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-020,C,admin_coupon,POST /api/admin/coupons,Negative per-user usage cap rejected,Functional,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-021,C,admin_coupon,POST /api/admin/coupons,Unauthenticated admin coupon create rejected,SEC-02,none,401,VALID (AI preliminary),AI-generated
+admin_coupon-022,C,admin_coupon,POST /api/admin/coupons,Malformed JWT rejected,SEC-02,invalid,403,VALID (AI preliminary),AI-generated
+admin_coupon-023,C,admin_coupon,POST /api/admin/coupons,Expired JWT rejected,SEC-02,expired,403,VALID (AI preliminary),AI-generated
+admin_coupon-024,C,admin_coupon,POST /api/admin/coupons,Non-admin user token rejected,SEC-03,user,403,VALID (AI preliminary),AI-generated
+admin_coupon-025,C,admin_coupon,POST /api/admin/coupons,SQL injection in coupon code treated as literal,SEC-05,admin,200,VALID (AI preliminary),AI-generated
+admin_coupon-026,C,admin_coupon,POST /api/admin/coupons,HTML-like coupon code does not execute,SEC-04,admin,200,VALID (AI preliminary),AI-generated
+admin_coupon-027,C,admin_coupon,POST /api/admin/coupons,Extra role field does not change caller role,SEC-03,admin,200,VALID (AI preliminary),AI-generated
+admin_coupon-028,C,admin_coupon,POST /api/admin/coupons,Null request body rejected,Schema,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-029,C,admin_coupon,POST /api/admin/coupons,Array request body rejected,Schema,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-030,C,admin_coupon,POST /api/admin/coupons,Numeric coupon code rejected,Schema,admin,400,VALID (AI preliminary),AI-generated
+admin_coupon-031,C,admin_coupon,POST /api/admin/coupons,Student review candidate: lower expiry boundary,Boundary,admin,400,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+admin_coupon-032,C,admin_coupon,POST /api/admin/coupons,Student review candidate: max percent 100 is accepted,Boundary,admin,200,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+admin_coupon-033,C,admin_coupon,POST /api/admin/coupons,Student review candidate: very long code is rejected,Boundary,admin,400,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+admin_coupon-034,C,admin_coupon,POST /api/admin/coupons,Student review candidate: malformed extreme values rejected,Boundary,admin,400,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+admin_coupon-035,C,admin_coupon,POST /api/admin/coupons,Student review candidate: coupon code cannot impersonate ownership,SEC-03,admin,200,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)

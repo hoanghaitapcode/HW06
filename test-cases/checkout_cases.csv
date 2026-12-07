@@ -1,36 +1,36 @@
-case_id,pool,api,endpoint,title,tag,actor,expected_status,audit_status,origin
-"checkout-001","B","checkout","POST /api/checkout","Valid checkout with total from cart","Functional","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-002","B","checkout","POST /api/checkout","Zero client total is replaced by server-calculated cart total","Boundary","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-003","B","checkout","POST /api/checkout","Negative client total is replaced by server-calculated cart total","Boundary","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-004","B","checkout","POST /api/checkout","Client total mismatch is replaced by server-calculated cart total","FR-08","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-005","B","checkout","POST /api/checkout","Very large client total is replaced by server-calculated cart total","Boundary","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-006","B","checkout","POST /api/checkout","Fractional client total is replaced by server-calculated cart total","Boundary","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-007","B","checkout","POST /api/checkout","Numeric string total is replaced by server-calculated cart total","Boundary","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-008","B","checkout","POST /api/checkout","Missing total is calculated from cart","Functional","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-009","B","checkout","POST /api/checkout","Null total is calculated from cart","Functional","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-010","B","checkout","POST /api/checkout","Missing shipping address rejected","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-011","B","checkout","POST /api/checkout","Empty shipping address rejected","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-012","B","checkout","POST /api/checkout","Whitespace shipping address rejected","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-013","B","checkout","POST /api/checkout","Null shipping address rejected","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-014","B","checkout","POST /api/checkout","Address must be string","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-015","B","checkout","POST /api/checkout","Empty checkout body rejected","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-016","B","checkout","POST /api/checkout","Null checkout body rejected","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-017","B","checkout","POST /api/checkout","Unauthenticated checkout rejected","SEC-02","none","401","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-018","B","checkout","POST /api/checkout","Malformed JWT checkout rejected","SEC-02","invalid","403","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-019","B","checkout","POST /api/checkout","Expired JWT checkout rejected","SEC-02","expired","403","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-020","B","checkout","POST /api/checkout","Client-supplied user_id cannot impersonate another user","IDOR","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-021","B","checkout","POST /api/checkout","Client-supplied status cannot create confirmed order","State","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-022","B","checkout","POST /api/checkout","Client-supplied order id is ignored","IDOR","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-023","B","checkout","POST /api/checkout","HTML in address is stored as data","SEC-04","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-024","B","checkout","POST /api/checkout","SQL injection address remains inert data","SEC-05","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-025","B","checkout","POST /api/checkout","Unicode shipping address accepted","Functional","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-026","B","checkout","POST /api/checkout","Address at 255 characters","Boundary","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-027","B","checkout","POST /api/checkout","Address over 255 characters rejected","Boundary","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-028","B","checkout","POST /api/checkout","Unsupported content type rejected","Schema","user","415","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-029","B","checkout","POST /api/checkout","Array body rejected","Schema","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"checkout-030","B","checkout","POST /api/checkout","Student review candidate: ensure cart empties after success","State","user","200","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"checkout-031","B","checkout","POST /api/checkout","Student review candidate: parallel checkout creates one valid order per request","State","user","200","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"checkout-032","B","checkout","POST /api/checkout","Student review candidate: repeated checkout creates an order using server-calculated total","State","user","200","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"checkout-033","B","checkout","POST /api/checkout","Student review candidate: total is recalculated from item quantities","SEC-07","user","400","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"checkout-034","B","checkout","POST /api/checkout","Student review candidate: checkout response has order identifier","Schema","user","200","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"checkout-035","B","checkout","POST /api/checkout","Body with unknown properties does not override order owner","IDOR","user","200","VALID (AI preliminary)","AI-generated; student audit required"
+﻿case_id,pool,api,endpoint,title,tag,actor,expected_status,audit_status,origin
+checkout-001,B,checkout,POST /api/checkout,Valid checkout with total from cart,Functional,user,200,VALID (AI preliminary),AI-generated
+checkout-002,B,checkout,POST /api/checkout,Zero client total is replaced by server-calculated cart total,Boundary,user,200,VALID (AI preliminary),AI-generated
+checkout-003,B,checkout,POST /api/checkout,Negative client total is replaced by server-calculated cart total,Boundary,user,200,VALID (AI preliminary),AI-generated
+checkout-004,B,checkout,POST /api/checkout,Client total mismatch is replaced by server-calculated cart total,FR-08,user,200,VALID (AI preliminary),AI-generated
+checkout-005,B,checkout,POST /api/checkout,Very large client total is replaced by server-calculated cart total,Boundary,user,200,VALID (AI preliminary),AI-generated
+checkout-006,B,checkout,POST /api/checkout,Fractional client total is replaced by server-calculated cart total,Boundary,user,200,VALID (AI preliminary),AI-generated
+checkout-007,B,checkout,POST /api/checkout,Numeric string total is replaced by server-calculated cart total,Boundary,user,200,VALID (AI preliminary),AI-generated
+checkout-008,B,checkout,POST /api/checkout,Missing total is calculated from cart,Functional,user,200,VALID (AI preliminary),AI-generated
+checkout-009,B,checkout,POST /api/checkout,Null total is calculated from cart,Functional,user,200,VALID (AI preliminary),AI-generated
+checkout-010,B,checkout,POST /api/checkout,Missing shipping address rejected,Functional,user,400,VALID (AI preliminary),AI-generated
+checkout-011,B,checkout,POST /api/checkout,Empty shipping address rejected,Functional,user,400,VALID (AI preliminary),AI-generated
+checkout-012,B,checkout,POST /api/checkout,Whitespace shipping address rejected,Functional,user,400,VALID (AI preliminary),AI-generated
+checkout-013,B,checkout,POST /api/checkout,Null shipping address rejected,Functional,user,400,VALID (AI preliminary),AI-generated
+checkout-014,B,checkout,POST /api/checkout,Address must be string,Functional,user,400,VALID (AI preliminary),AI-generated
+checkout-015,B,checkout,POST /api/checkout,Empty checkout body rejected,Functional,user,400,VALID (AI preliminary),AI-generated
+checkout-016,B,checkout,POST /api/checkout,Null checkout body rejected,Functional,user,400,VALID (AI preliminary),AI-generated
+checkout-017,B,checkout,POST /api/checkout,Unauthenticated checkout rejected,SEC-02,none,401,VALID (AI preliminary),AI-generated
+checkout-018,B,checkout,POST /api/checkout,Malformed JWT checkout rejected,SEC-02,invalid,403,VALID (AI preliminary),AI-generated
+checkout-019,B,checkout,POST /api/checkout,Expired JWT checkout rejected,SEC-02,expired,403,VALID (AI preliminary),AI-generated
+checkout-020,B,checkout,POST /api/checkout,Client-supplied user_id cannot impersonate another user,IDOR,user,200,VALID (AI preliminary),AI-generated
+checkout-021,B,checkout,POST /api/checkout,Client-supplied status cannot create confirmed order,State,user,200,VALID (AI preliminary),AI-generated
+checkout-022,B,checkout,POST /api/checkout,Client-supplied order id is ignored,IDOR,user,200,VALID (AI preliminary),AI-generated
+checkout-023,B,checkout,POST /api/checkout,HTML in address is stored as data,SEC-04,user,200,VALID (AI preliminary),AI-generated
+checkout-024,B,checkout,POST /api/checkout,SQL injection address remains inert data,SEC-05,user,200,VALID (AI preliminary),AI-generated
+checkout-025,B,checkout,POST /api/checkout,Unicode shipping address accepted,Functional,user,200,VALID (AI preliminary),AI-generated
+checkout-026,B,checkout,POST /api/checkout,Address at 255 characters,Boundary,user,200,VALID (AI preliminary),AI-generated
+checkout-027,B,checkout,POST /api/checkout,Address over 255 characters rejected,Boundary,user,400,VALID (AI preliminary),AI-generated
+checkout-028,B,checkout,POST /api/checkout,Unsupported content type rejected,Schema,user,415,VALID (AI preliminary),AI-generated
+checkout-029,B,checkout,POST /api/checkout,Array body rejected,Schema,user,400,VALID (AI preliminary),AI-generated
+checkout-030,B,checkout,POST /api/checkout,Student review candidate: ensure cart empties after success,State,user,200,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+checkout-031,B,checkout,POST /api/checkout,Student review candidate: parallel checkout creates one valid order per request,State,user,200,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+checkout-032,B,checkout,POST /api/checkout,Student review candidate: repeated checkout creates an order using server-calculated total,State,user,200,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+checkout-033,B,checkout,POST /api/checkout,Student review candidate: total is recalculated from item quantities,SEC-07,user,400,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+checkout-034,B,checkout,POST /api/checkout,Student review candidate: checkout response has order identifier,Schema,user,200,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+checkout-035,B,checkout,POST /api/checkout,Body with unknown properties does not override order owner,IDOR,user,200,VALID (AI preliminary),AI-generated

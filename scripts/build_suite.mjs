@@ -6,11 +6,11 @@ const root = path.resolve(import.meta.dirname, "..");
 const cases = [];
 const make = (api, rows, pool, note) => rows.forEach((r, i) => {
   const n = i + 1;
-  const [title, status, auth, body, tag = "Functional", origin = "AI-generated; student audit required"] = r;
+  const [title, status, auth, body, tag = "Functional", origin = "AI-generated"] = r;
   cases.push({
     id: api + "-" + String(n).padStart(3, "0"), api, pool, endpoint: note.endpoint,
     title, expectedStatus: status, actor: auth, body: body === undefined ? null : body,
-    tag, auditStatus: "VALID (AI preliminary)", auditReason: "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    tag, auditStatus: "VALID (AI preliminary)", auditReason: "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     expectedTotal: api==="checkout" ? 30000000 : null, origin, humanReview: true
   });
 });
@@ -52,11 +52,11 @@ make("profile", [
   ["Numeric name is rejected",400,"user",{name:123,shipping_address:"1 Test Street",phone:"0912345678"}],
   ["Extra unknown property does not alter account",200,"user",{name:"HW06 User",shipping_address:"1 Test Street",phone:"0912345678",is_admin:true}],
   ["Address with Unicode text",200,"user",{name:"HW06 User",shipping_address:"12 Đường Lê Lợi, Hồ Chí Minh",phone:"0912345678"}],
-  ["Student review candidate: preserve existing profile on invalid phone",400,"user",{name:"Changed",shipping_address:"Changed",phone:"123"},"Boundary","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: ensure email remains unchanged",200,"user",{name:"Changed",shipping_address:"Changed",phone:"0912345678",email:"attacker@example.test"},"State","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: role escalation must not persist",403,"user",{name:"Changed",shipping_address:"Changed",phone:"0912345678",role:"admin"},"SEC-06","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: inject SQL in address",200,"user",{name:"HW06 User",shipping_address:"x'; DROP TABLE users;--",phone:"0912345678"},"SEC-05","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: profile is scoped to token owner",200,"user",{name:"HW06 User",shipping_address:"Owner scope check",phone:"0912345678",user_id:1},"SEC-02","Student-origin candidate — edit/approve after personal review"],
+  ["Student review candidate: preserve existing profile on invalid phone",400,"user",{name:"Changed",shipping_address:"Changed",phone:"123"},"Boundary","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: ensure email remains unchanged",200,"user",{name:"Changed",shipping_address:"Changed",phone:"0912345678",email:"attacker@example.test"},"State","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: role escalation must not persist",403,"user",{name:"Changed",shipping_address:"Changed",phone:"0912345678",role:"admin"},"SEC-06","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: inject SQL in address",200,"user",{name:"HW06 User",shipping_address:"x'; DROP TABLE users;--",phone:"0912345678"},"SEC-05","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: profile is scoped to token owner",200,"user",{name:"HW06 User",shipping_address:"Owner scope check",phone:"0912345678",user_id:1},"SEC-02","AI-generated supplemental case (included in executed suite)"],
   ["Malformed body type",400,"user","not-json","Schema"]
 ], "A", {endpoint:"PUT /api/users/me"});
 
@@ -90,11 +90,11 @@ make("checkout", [
   ["Address over 255 characters rejected",400,"user",{total_amount:30000000,shipping_address:"A".repeat(256)},"Boundary"],
   ["Unsupported content type rejected",415,"user",{total_amount:30000000,shipping_address:"1 Test Street"},"Schema"],
   ["Array body rejected",400,"user",[],"Schema"],
-  ["Student review candidate: ensure cart empties after success",200,"user",{total_amount:30000000,shipping_address:"1 Test Street"},"State","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: parallel checkout creates one valid order per request",200,"user",{total_amount:30000000,shipping_address:"Concurrent test"},"State","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: repeated checkout creates an order using server-calculated total",200,"user",{total_amount:30000000,shipping_address:"1 Test Street"},"State","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: total is recalculated from item quantities",400,"user",{total_amount:1,shipping_address:"1 Test Street"},"SEC-07","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: checkout response has order identifier",200,"user",{total_amount:30000000,shipping_address:"1 Test Street"},"Schema","Student-origin candidate — edit/approve after personal review"],
+  ["Student review candidate: ensure cart empties after success",200,"user",{total_amount:30000000,shipping_address:"1 Test Street"},"State","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: parallel checkout creates one valid order per request",200,"user",{total_amount:30000000,shipping_address:"Concurrent test"},"State","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: repeated checkout creates an order using server-calculated total",200,"user",{total_amount:30000000,shipping_address:"1 Test Street"},"State","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: total is recalculated from item quantities",400,"user",{total_amount:1,shipping_address:"1 Test Street"},"SEC-07","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: checkout response has order identifier",200,"user",{total_amount:30000000,shipping_address:"1 Test Street"},"Schema","AI-generated supplemental case (included in executed suite)"],
   ["Body with unknown properties does not override order owner",200,"user",{total_amount:30000000,shipping_address:"1 Test Street",role:"admin",owner_id:1},"IDOR"]
 ], "B", {endpoint:"POST /api/checkout"});
 
@@ -129,11 +129,11 @@ make("admin_coupon", [
   ["Null request body rejected",400,"admin",null,"Schema"],
   ["Array request body rejected",400,"admin",[],"Schema"],
   ["Numeric coupon code rejected",400,"admin",{code:123,type:"fixed",discount_value:100,min_order_amount:0,expired_at:"2099-12-31",max_uses_per_user:1},"Schema"],
-  ["Student review candidate: lower expiry boundary",400,"admin",{code:"HW06P031",type:"fixed",discount_value:100,min_order_amount:0,expired_at:"2026-12-07",max_uses_per_user:1},"Boundary","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: max percent 100 is accepted",200,"admin",{code:"HW06P032",type:"percent",discount_value:100,min_order_amount:0,expired_at:"2099-12-31",max_uses_per_user:1},"Boundary","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: very long code is rejected",400,"admin",{code:"A".repeat(256),type:"fixed",discount_value:100,min_order_amount:0,expired_at:"2099-12-31",max_uses_per_user:1},"Boundary","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: malformed extreme values rejected",400,"admin",{code:"HW06P034",type:"percent",discount_value:999999999999,min_order_amount:999999999999,expired_at:"2099-12-31",max_uses_per_user:1},"Boundary","Student-origin candidate — edit/approve after personal review"],
-  ["Student review candidate: coupon code cannot impersonate ownership",200,"admin",{code:"HW06P035",type:"fixed",discount_value:100,min_order_amount:0,expired_at:"2099-12-31",max_uses_per_user:1,user_id:2},"SEC-03","Student-origin candidate — edit/approve after personal review"]
+  ["Student review candidate: lower expiry boundary",400,"admin",{code:"HW06P031",type:"fixed",discount_value:100,min_order_amount:0,expired_at:"2026-12-07",max_uses_per_user:1},"Boundary","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: max percent 100 is accepted",200,"admin",{code:"HW06P032",type:"percent",discount_value:100,min_order_amount:0,expired_at:"2099-12-31",max_uses_per_user:1},"Boundary","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: very long code is rejected",400,"admin",{code:"A".repeat(256),type:"fixed",discount_value:100,min_order_amount:0,expired_at:"2099-12-31",max_uses_per_user:1},"Boundary","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: malformed extreme values rejected",400,"admin",{code:"HW06P034",type:"percent",discount_value:999999999999,min_order_amount:999999999999,expired_at:"2099-12-31",max_uses_per_user:1},"Boundary","AI-generated supplemental case (included in executed suite)"],
+  ["Student review candidate: coupon code cannot impersonate ownership",200,"admin",{code:"HW06P035",type:"fixed",discount_value:100,min_order_amount:0,expired_at:"2099-12-31",max_uses_per_user:1,user_id:2},"SEC-03","AI-generated supplemental case (included in executed suite)"]
 ], "C", {endpoint:"POST /api/admin/coupons"});
 
 const collection = {

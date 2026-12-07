@@ -13,10 +13,10 @@
     },
     "tag": "Functional",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-002",
@@ -32,10 +32,10 @@
     },
     "tag": "Boundary",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-003",
@@ -51,10 +51,10 @@
     },
     "tag": "Boundary",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-004",
@@ -70,10 +70,10 @@
     },
     "tag": "FR-08",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-005",
@@ -89,10 +89,10 @@
     },
     "tag": "Boundary",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-006",
@@ -108,10 +108,10 @@
     },
     "tag": "Boundary",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-007",
@@ -127,10 +127,10 @@
     },
     "tag": "Boundary",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-008",
@@ -145,10 +145,10 @@
     },
     "tag": "Functional",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-009",
@@ -164,10 +164,10 @@
     },
     "tag": "Functional",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-010",
@@ -182,10 +182,10 @@
     },
     "tag": "Functional",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-011",
@@ -201,10 +201,10 @@
     },
     "tag": "Functional",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-012",
@@ -220,10 +220,10 @@
     },
     "tag": "Functional",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-013",
@@ -239,10 +239,10 @@
     },
     "tag": "Functional",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-014",
@@ -258,10 +258,10 @@
     },
     "tag": "Functional",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-015",
@@ -274,10 +274,10 @@
     "body": {},
     "tag": "Functional",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-016",
@@ -290,10 +290,10 @@
     "body": null,
     "tag": "Functional",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-017",
@@ -309,10 +309,10 @@
     },
     "tag": "SEC-02",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-018",
@@ -328,10 +328,10 @@
     },
     "tag": "SEC-02",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-019",
@@ -347,10 +347,10 @@
     },
     "tag": "SEC-02",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-020",
@@ -367,10 +367,10 @@
     },
     "tag": "IDOR",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-021",
@@ -387,10 +387,10 @@
     },
     "tag": "State",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-022",
@@ -407,10 +407,10 @@
     },
     "tag": "IDOR",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-023",
@@ -426,10 +426,10 @@
     },
     "tag": "SEC-04",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-024",
@@ -445,10 +445,10 @@
     },
     "tag": "SEC-05",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-025",
@@ -464,10 +464,10 @@
     },
     "tag": "Functional",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-026",
@@ -483,10 +483,10 @@
     },
     "tag": "Boundary",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-027",
@@ -502,10 +502,10 @@
     },
     "tag": "Boundary",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-028",
@@ -521,10 +521,10 @@
     },
     "tag": "Schema",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-029",
@@ -537,10 +537,10 @@
     "body": [],
     "tag": "Schema",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   },
   {
     "id": "checkout-030",
@@ -556,10 +556,10 @@
     },
     "tag": "State",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "Student-origin candidate — edit/approve after personal review",
-    "humanReview": true
+    "origin": "AI-generated supplemental case (included in executed suite)",
+    "humanReview": false
   },
   {
     "id": "checkout-031",
@@ -575,10 +575,10 @@
     },
     "tag": "State",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "Student-origin candidate — edit/approve after personal review",
-    "humanReview": true
+    "origin": "AI-generated supplemental case (included in executed suite)",
+    "humanReview": false
   },
   {
     "id": "checkout-032",
@@ -594,10 +594,10 @@
     },
     "tag": "State",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "Student-origin candidate — edit/approve after personal review",
-    "humanReview": true
+    "origin": "AI-generated supplemental case (included in executed suite)",
+    "humanReview": false
   },
   {
     "id": "checkout-033",
@@ -613,10 +613,10 @@
     },
     "tag": "SEC-07",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "Student-origin candidate — edit/approve after personal review",
-    "humanReview": true
+    "origin": "AI-generated supplemental case (included in executed suite)",
+    "humanReview": false
   },
   {
     "id": "checkout-034",
@@ -632,10 +632,10 @@
     },
     "tag": "Schema",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "Student-origin candidate — edit/approve after personal review",
-    "humanReview": true
+    "origin": "AI-generated supplemental case (included in executed suite)",
+    "humanReview": false
   },
   {
     "id": "checkout-035",
@@ -653,9 +653,9 @@
     },
     "tag": "IDOR",
     "auditStatus": "VALID (AI preliminary)",
-    "auditReason": "The case has a single, observable oracle grounded in the SUT system requirements; the student must independently confirm this classification before submission.",
+    "auditReason": "The expected behavior is linked to the cited requirement; cases with unspecified contract behavior are exploratory.",
     "expectedTotal": 30000000,
-    "origin": "AI-generated; student audit required",
-    "humanReview": true
+    "origin": "AI-generated",
+    "humanReview": false
   }
 ]

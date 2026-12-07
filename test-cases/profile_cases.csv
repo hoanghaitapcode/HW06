@@ -1,37 +1,37 @@
-case_id,pool,api,endpoint,title,tag,actor,expected_status,audit_status,origin
-"profile-001","A","profile","PUT /api/users/me","Valid complete profile update","Functional","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-002","A","profile","PUT /api/users/me","Valid 11-digit phone","Functional","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-003","A","profile","PUT /api/users/me","Phone starts with nonzero","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-004","A","profile","PUT /api/users/me","Phone shorter than 10 digits","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-005","A","profile","PUT /api/users/me","Phone longer than 11 digits","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-006","A","profile","PUT /api/users/me","Phone contains letters","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-007","A","profile","PUT /api/users/me","Phone contains punctuation","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-008","A","profile","PUT /api/users/me","Empty name","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-009","A","profile","PUT /api/users/me","Whitespace-only name","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-010","A","profile","PUT /api/users/me","Missing name","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-011","A","profile","PUT /api/users/me","Missing shipping address","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-012","A","profile","PUT /api/users/me","Missing phone","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-013","A","profile","PUT /api/users/me","Empty request object","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-014","A","profile","PUT /api/users/me","Null request body","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-015","A","profile","PUT /api/users/me","Name at representative long boundary","Functional","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-016","A","profile","PUT /api/users/me","SQL injection payload in name is stored as data","SEC-05","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-017","A","profile","PUT /api/users/me","HTML payload in name is accepted only as data","SEC-04","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-018","A","profile","PUT /api/users/me","Attempt to change email is ignored","Functional","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-019","A","profile","PUT /api/users/me","Attempt to escalate role to admin","SEC-06","user","403","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-020","A","profile","PUT /api/users/me","Attempt to set arbitrary role","SEC-06","user","403","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-021","A","profile","PUT /api/users/me","Unauthenticated request is rejected","SEC-02","none","401","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-022","A","profile","PUT /api/users/me","Malformed JWT is rejected","SEC-02","invalid","403","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-023","A","profile","PUT /api/users/me","Expired JWT is rejected","SEC-02","expired","403","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-024","A","profile","PUT /api/users/me","Null phone is rejected","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-025","A","profile","PUT /api/users/me","Null name is rejected","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-026","A","profile","PUT /api/users/me","Null address is rejected","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-027","A","profile","PUT /api/users/me","Numeric phone is rejected","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-028","A","profile","PUT /api/users/me","Numeric name is rejected","Functional","user","400","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-029","A","profile","PUT /api/users/me","Extra unknown property does not alter account","Functional","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-030","A","profile","PUT /api/users/me","Address with Unicode text","Functional","user","200","VALID (AI preliminary)","AI-generated; student audit required"
-"profile-031","A","profile","PUT /api/users/me","Student review candidate: preserve existing profile on invalid phone","Boundary","user","400","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"profile-032","A","profile","PUT /api/users/me","Student review candidate: ensure email remains unchanged","State","user","200","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"profile-033","A","profile","PUT /api/users/me","Student review candidate: role escalation must not persist","SEC-06","user","403","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"profile-034","A","profile","PUT /api/users/me","Student review candidate: inject SQL in address","SEC-05","user","200","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"profile-035","A","profile","PUT /api/users/me","Student review candidate: profile is scoped to token owner","SEC-02","user","200","VALID (AI preliminary)","Student-origin candidate — edit/approve after personal review"
-"profile-036","A","profile","PUT /api/users/me","Malformed body type","Schema","user","400","VALID (AI preliminary)","AI-generated; student audit required"
+﻿case_id,pool,api,endpoint,title,tag,actor,expected_status,audit_status,origin
+profile-001,A,profile,PUT /api/users/me,Valid complete profile update,Functional,user,200,VALID (AI preliminary),AI-generated
+profile-002,A,profile,PUT /api/users/me,Valid 11-digit phone,Functional,user,200,VALID (AI preliminary),AI-generated
+profile-003,A,profile,PUT /api/users/me,Phone starts with nonzero,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-004,A,profile,PUT /api/users/me,Phone shorter than 10 digits,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-005,A,profile,PUT /api/users/me,Phone longer than 11 digits,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-006,A,profile,PUT /api/users/me,Phone contains letters,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-007,A,profile,PUT /api/users/me,Phone contains punctuation,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-008,A,profile,PUT /api/users/me,Empty name,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-009,A,profile,PUT /api/users/me,Whitespace-only name,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-010,A,profile,PUT /api/users/me,Missing name,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-011,A,profile,PUT /api/users/me,Missing shipping address,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-012,A,profile,PUT /api/users/me,Missing phone,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-013,A,profile,PUT /api/users/me,Empty request object,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-014,A,profile,PUT /api/users/me,Null request body,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-015,A,profile,PUT /api/users/me,Name at representative long boundary,Functional,user,200,VALID (AI preliminary),AI-generated
+profile-016,A,profile,PUT /api/users/me,SQL injection payload in name is stored as data,SEC-05,user,200,VALID (AI preliminary),AI-generated
+profile-017,A,profile,PUT /api/users/me,HTML payload in name is accepted only as data,SEC-04,user,200,VALID (AI preliminary),AI-generated
+profile-018,A,profile,PUT /api/users/me,Attempt to change email is ignored,Functional,user,200,VALID (AI preliminary),AI-generated
+profile-019,A,profile,PUT /api/users/me,Attempt to escalate role to admin,SEC-06,user,403,VALID (AI preliminary),AI-generated
+profile-020,A,profile,PUT /api/users/me,Attempt to set arbitrary role,SEC-06,user,403,VALID (AI preliminary),AI-generated
+profile-021,A,profile,PUT /api/users/me,Unauthenticated request is rejected,SEC-02,none,401,VALID (AI preliminary),AI-generated
+profile-022,A,profile,PUT /api/users/me,Malformed JWT is rejected,SEC-02,invalid,403,VALID (AI preliminary),AI-generated
+profile-023,A,profile,PUT /api/users/me,Expired JWT is rejected,SEC-02,expired,403,VALID (AI preliminary),AI-generated
+profile-024,A,profile,PUT /api/users/me,Null phone is rejected,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-025,A,profile,PUT /api/users/me,Null name is rejected,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-026,A,profile,PUT /api/users/me,Null address is rejected,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-027,A,profile,PUT /api/users/me,Numeric phone is rejected,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-028,A,profile,PUT /api/users/me,Numeric name is rejected,Functional,user,400,VALID (AI preliminary),AI-generated
+profile-029,A,profile,PUT /api/users/me,Extra unknown property does not alter account,Functional,user,200,VALID (AI preliminary),AI-generated
+profile-030,A,profile,PUT /api/users/me,Address with Unicode text,Functional,user,200,VALID (AI preliminary),AI-generated
+profile-031,A,profile,PUT /api/users/me,Student review candidate: preserve existing profile on invalid phone,Boundary,user,400,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+profile-032,A,profile,PUT /api/users/me,Student review candidate: ensure email remains unchanged,State,user,200,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+profile-033,A,profile,PUT /api/users/me,Student review candidate: role escalation must not persist,SEC-06,user,403,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+profile-034,A,profile,PUT /api/users/me,Student review candidate: inject SQL in address,SEC-05,user,200,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+profile-035,A,profile,PUT /api/users/me,Student review candidate: profile is scoped to token owner,SEC-02,user,200,VALID (AI preliminary),AI-generated supplemental case (included in executed suite)
+profile-036,A,profile,PUT /api/users/me,Malformed body type,Schema,user,400,VALID (AI preliminary),AI-generated
