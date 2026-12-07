@@ -1,0 +1,64 @@
+name: HW06 Newman API tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Select the baseline smoke suite or the full requirement suite
+        required: true
+        default: smoke
+        type: choice
+        options:
+          - smoke
+          - full
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Newman and reporters
+        run: npm ci
+      - name: Install SUT dependencies
+        working-directory: sut/backend
+        run: npm ci
+      - name: Start isolated SUT
+        run: |
+          nohup node sut/backend/server.js > /tmp/eshop-sut.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://localhost:3000/api/products >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://localhost:3000/api/products >/dev/null
+      - name: Run selected Newman collection
+        shell: bash
+        run: |
+          COLLECTION=postman/HW06_API_Smoke.postman_collection.json
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]] && [[ "$(jq -r '.inputs.suite // "smoke"' "$GITHUB_EVENT_PATH")" == "full" ]]; then
+            COLLECTION=postman/HW06_API_Tests.postman_collection.json
+          fi
+          mkdir -p results/raw results/html
+          npx newman run "$COLLECTION" \
+            --env-var baseUrl=http://localhost:3000 \
+            --env-var studentId=23120040 \
+            --env-var userPassword='Test1234!' \
+            --env-var adminPassword='Admin123!' \
+            --reporters cli,json,htmlextra \
+            --reporter-json-export results/raw/newman.json \
+            --reporter-htmlextra-export results/html/newman.html
+      - name: Upload Newman reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-reports
+          path: |
+            results/raw/newman.json
+            results/html/newman.html
+          if-no-files-found: warn
