@@ -1,0 +1,76 @@
+(node:30808) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+23120040_HW06_API_Smoke
+
+→ Setup login: user
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 35ms]
+  √  User login succeeds
+
+→ Setup login: admin
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 4ms]
+  √  Admin login succeeds
+
+→ Setup checkout cart
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  Cart fixture accepted
+
+→ profile-001 — Valid complete profile update
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  √  profile-001 returns expected status 200
+  √  profile-001 response is JSON
+  √  profile-001 profile response schema
+
+→ checkout-001 — Valid checkout with total from cart
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  √  checkout-001 returns expected status 200
+  √  checkout-001 response is JSON
+  √  checkout-001 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 403B, 3ms]
+  √  checkout-001 persisted order total is calculated by server
+  √  checkout-001 order starts pending and belongs to current user
+
+→ admin_coupon-001 — Admin creates valid percent coupon
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 6ms]
+  √  admin_coupon-001 returns expected status 200
+  √  admin_coupon-001 response is JSON
+  √  admin_coupon-001 coupon response schema
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │                7 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │                6 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                6 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │               14 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 509ms                                    │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 1.01kB (approx)                         │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 8ms [min: 3ms, max: 35ms, s.d.: 10ms] │
+└──────────────────────────────────────────────────────────────┘

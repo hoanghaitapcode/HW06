@@ -1,0 +1,3115 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "5a05894a-4c87-460d-8d85-b5c65e78c3da",
+        "name": "Setup login: user",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"email\":\"test@eshop.com\",\"password\":\"{{userPassword}}\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "dbe8c046-d408-482f-aa19-258d80e627e9",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('User login succeeds',()=>pm.response.to.have.status(200));",
+                "if(pm.response.code===200) pm.collectionVariables.set('userToken',pm.response.json().token);"
+              ],
+              "_lastExecutionId": "8d775efd-9cd4-4ad6-96a0-6c45cf8a617c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "70267e22-6784-4116-8d5c-f838e0ef250a",
+        "name": "Setup login: admin",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"email\":\"admin@eshop.com\",\"password\":\"{{adminPassword}}\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a0fcfaa9-fbf4-42ed-a727-fe3751df29c5",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Admin login succeeds',()=>pm.response.to.have.status(200));",
+                "if(pm.response.code===200) pm.collectionVariables.set('adminToken',pm.response.json().token);"
+              ],
+              "_lastExecutionId": "ad10a942-21fa-4b11-8a84-fe1be8b9bc5d"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3a48e29f-5eff-4927-887c-65d03c4c4e24",
+        "name": "Setup checkout cart",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "cart"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "any",
+                "value": "{{userToken}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a24acf03-b34e-4c38-965d-32e0212dc71a",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Cart fixture accepted',()=>pm.response.to.have.status(200));"
+              ],
+              "_lastExecutionId": "352bdcf6-af51-4c66-a7fa-61d11e218896"
+            }
+          }
+        ]
+      },
+      {
+        "id": "59e6bf94-9fcd-45f3-8e43-7d9f220140e8",
+        "name": "profile-001 — Valid complete profile update",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "users",
+              "me"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"name\":\"HW06 User\",\"shipping_address\":\"1 Test Street\",\"phone\":\"0912345678\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "any",
+                "value": "{{userToken}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "5ab4bf23-b820-4ecc-b973-8b1076dfc41f",
+              "type": "text/javascript",
+              "exec": [
+                "const cid=\"profile-001\";",
+                "const expected=200;",
+                "pm.test(cid+' returns expected status '+expected,()=>pm.response.to.have.status(expected));",
+                "pm.test(cid+' response is JSON',()=>pm.response.to.be.json);",
+                "if(pm.response.code===200){",
+                "const b=pm.response.json();",
+                "if(\"profile\"==='checkout') pm.test(cid+' checkout response schema',()=>{pm.expect(b).to.have.property('orderId');pm.expect(b.orderId).to.be.a('number');});",
+                "else if(\"profile\"==='profile') pm.test(cid+' profile response schema',()=>pm.expect(b.message).to.eql('Profile updated'));",
+                "else pm.test(cid+' coupon response schema',()=>{pm.expect(b.message).to.eql('Coupon created');pm.expect(b.id).to.be.a('number');});",
+                "",
+                "",
+                "",
+                "",
+                "}"
+              ],
+              "_lastExecutionId": "c59e1b08-3152-4827-bdf7-f6c564ecf0b6"
+            }
+          }
+        ]
+      },
+      {
+        "id": "afbc47bd-779c-4318-93b2-c06bc1ad4cdb",
+        "name": "checkout-001 — Valid checkout with total from cart",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "checkout"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"total_amount\":30000000,\"shipping_address\":\"1 Test Street\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "any",
+                "value": "{{userToken}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "f994705b-e7a6-4e1b-9be2-5486d8a8a9e1",
+              "type": "text/javascript",
+              "exec": [
+                "const cid=\"checkout-001\";",
+                "const expected=200;",
+                "pm.test(cid+' returns expected status '+expected,()=>pm.response.to.have.status(expected));",
+                "pm.test(cid+' response is JSON',()=>pm.response.to.be.json);",
+                "if(pm.response.code===200){",
+                "const b=pm.response.json();",
+                "if(\"checkout\"==='checkout') pm.test(cid+' checkout response schema',()=>{pm.expect(b).to.have.property('orderId');pm.expect(b.orderId).to.be.a('number');});",
+                "else if(\"checkout\"==='profile') pm.test(cid+' profile response schema',()=>pm.expect(b.message).to.eql('Profile updated'));",
+                "else pm.test(cid+' coupon response schema',()=>{pm.expect(b.message).to.eql('Coupon created');pm.expect(b.id).to.be.a('number');});",
+                "if(b.orderId) pm.sendRequest({url:pm.collectionVariables.get('baseUrl')+'/api/orders/my-orders',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('userToken'),'X-Student-Id':pm.collectionVariables.get('studentId')}},(e,r)=>{pm.test(cid+' persisted order total is calculated by server',()=>{pm.expect(e).to.eql(null);const order=r.json().find(x=>x.id===b.orderId);pm.expect(order,'created order').to.exist;pm.expect(order.total_amount).to.eql(30000000);});pm.test(cid+' order starts pending and belongs to current user',()=>{const order=r.json().find(x=>x.id===b.orderId);pm.expect(order.status).to.eql('pending');pm.expect(order.user_id).to.eql(2);});});",
+                "",
+                "",
+                "",
+                "}"
+              ],
+              "_lastExecutionId": "6b567efc-0bac-4b27-b09e-b6a564624657"
+            }
+          }
+        ]
+      },
+      {
+        "id": "e6884a65-cbc6-4923-bba4-115f48669bd9",
+        "name": "admin_coupon-001 — Admin creates valid percent coupon",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "admin",
+              "coupons"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"code\":\"HW06P001\",\"type\":\"percent\",\"discount_value\":10,\"min_order_amount\":0,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "any",
+                "value": "{{adminToken}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "615023f5-c44a-4f38-925f-ac03022bda85",
+              "type": "text/javascript",
+              "exec": [
+                "const cid=\"admin_coupon-001\";",
+                "const expected=200;",
+                "pm.test(cid+' returns expected status '+expected,()=>pm.response.to.have.status(expected));",
+                "pm.test(cid+' response is JSON',()=>pm.response.to.be.json);",
+                "if(pm.response.code===200){",
+                "const b=pm.response.json();",
+                "if(\"admin_coupon\"==='checkout') pm.test(cid+' checkout response schema',()=>{pm.expect(b).to.have.property('orderId');pm.expect(b.orderId).to.be.a('number');});",
+                "else if(\"admin_coupon\"==='profile') pm.test(cid+' profile response schema',()=>pm.expect(b.message).to.eql('Profile updated'));",
+                "else pm.test(cid+' coupon response schema',()=>{pm.expect(b.message).to.eql('Coupon created');pm.expect(b.id).to.be.a('number');});",
+                "",
+                "",
+                "",
+                "",
+                "}"
+              ],
+              "_lastExecutionId": "719b9198-5818-494a-893d-9f056a3374ca"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "cabb5fac-a723-4057-ac0c-21df83adbc21",
+          "type": "text/javascript",
+          "exec": [
+            "pm.request.headers.upsert({key:'X-Student-Id', value:pm.collectionVariables.get('studentId') || '23120040'});",
+            "console.log('X-Student-Id:', pm.collectionVariables.get('studentId') || '23120040');"
+          ],
+          "_lastExecutionId": "3b773e74-6e40-4569-8605-92e3cbe581c7"
+        }
+      }
+    ],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://localhost:3000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "23120040",
+        "key": "studentId"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "userToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "adminToken"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "userPassword"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "adminPassword"
+      },
+      {
+        "type": "any",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJleHAiOjF9.zG2FX6zN5zhGtWdI1e0AHVMg7iJ1llIIRT9vZbKCKIs",
+        "key": "expiredToken"
+      }
+    ],
+    "info": {
+      "_postman_id": "956feb66-1d32-4866-bee5-e9bd825fd8d2",
+      "name": "23120040_HW06_API_Smoke",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "HW06 API tests. Local execution is limited to the isolated educational eShop SUT. Every request carries X-Student-Id.",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "b5ac5d04-f89c-476d-addf-75450f916544",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://localhost:3000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "23120040",
+        "key": "studentId"
+      },
+      {
+        "type": "any",
+        "value": "Test1234!",
+        "key": "userPassword"
+      },
+      {
+        "type": "any",
+        "value": "Admin123!",
+        "key": "adminPassword"
+      }
+    ]
+  },
+  "globals": {
+    "id": "1d279c87-d505-4844-abe1-06ea9d096b53",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 12,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 7,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 14,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 8.857142857142858,
+      "responseMin": 3,
+      "responseMax": 35,
+      "responseSd": 10.73616813031768,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796604823912,
+      "completed": 1796604824421
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 6,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "d6d090a9-6db0-4dc4-ba83-546e92299903",
+          "httpRequestId": "df4ae025-bb6d-456b-b8e9-b4e4d5ffbbcf"
+        },
+        "item": {
+          "id": "5a05894a-4c87-460d-8d85-b5c65e78c3da",
+          "name": "Setup login: user",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"test@eshop.com\",\"password\":\"{{userPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "dbe8c046-d408-482f-aa19-258d80e627e9",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('User login succeeds',()=>pm.response.to.have.status(200));",
+                  "if(pm.response.code===200) pm.collectionVariables.set('userToken',pm.response.json().token);"
+                ],
+                "_lastExecutionId": "8d775efd-9cd4-4ad6-96a0-6c45cf8a617c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120040"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b6569171-f943-4f2e-9500-a3b1086a6898",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "49",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"email\":\"test@eshop.com\",\"password\":\"Test1234!\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "35d97043-6fdd-490f-bbb7-2fb2717c8979",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "366"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"16e-5opBgy5jqdA8y3IIqoN1lUmFUQ8\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 07 Dec 2026 00:53:43 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              76,
+              111,
+              103,
+              105,
+              110,
+              32,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              102,
+              117,
+              108,
+              34,
+              44,
+              34,
+              116,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              34,
+              101,
+              121,
+              74,
+              104,
+              98,
+              71,
+              99,
+              105,
+              79,
+              105,
+              74,
+              73,
+              85,
+              122,
+              73,
+              49,
+              78,
+              105,
+              73,
+              115,
+              73,
+              110,
+              82,
+              53,
+              99,
+              67,
+              73,
+              54,
+              73,
+              107,
+              112,
+              88,
+              86,
+              67,
+              74,
+              57,
+              46,
+              101,
+              121,
+              74,
+              112,
+              90,
+              67,
+              73,
+              54,
+              77,
+              105,
+              119,
+              105,
+              99,
+              109,
+              57,
+              115,
+              90,
+              83,
+              73,
+              54,
+              73,
+              110,
+              86,
+              122,
+              90,
+              88,
+              73,
+              105,
+              76,
+              67,
+              74,
+              112,
+              89,
+              88,
+              81,
+              105,
+              79,
+              106,
+              69,
+              51,
+              79,
+              84,
+              89,
+              50,
+              77,
+              68,
+              81,
+              52,
+              77,
+              106,
+              78,
+              57,
+              46,
+              82,
+              90,
+              80,
+              116,
+              48,
+              109,
+              69,
+              89,
+              55,
+              115,
+              49,
+              105,
+              67,
+              68,
+              50,
+              111,
+              89,
+              65,
+              117,
+              110,
+              108,
+              101,
+              90,
+              71,
+              48,
+              121,
+              54,
+              105,
+              101,
+              78,
+              52,
+              113,
+              51,
+              98,
+              51,
+              104,
+              87,
+              111,
+              86,
+              97,
+              68,
+              78,
+              56,
+              34,
+              44,
+              34,
+              117,
+              115,
+              101,
+              114,
+              34,
+              58,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              84,
+              101,
+              115,
+              116,
+              32,
+              85,
+              115,
+              101,
+              114,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              116,
+              101,
+              115,
+              116,
+              64,
+              101,
+              115,
+              104,
+              111,
+              112,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              112,
+              97,
+              115,
+              115,
+              119,
+              111,
+              114,
+              100,
+              34,
+              58,
+              34,
+              84,
+              101,
+              115,
+              116,
+              49,
+              50,
+              51,
+              52,
+              33,
+              34,
+              44,
+              34,
+              114,
+              111,
+              108,
+              101,
+              34,
+              58,
+              34,
+              117,
+              115,
+              101,
+              114,
+              34,
+              44,
+              34,
+              108,
+              111,
+              103,
+              105,
+              110,
+              95,
+              97,
+              116,
+              116,
+              101,
+              109,
+              112,
+              116,
+              115,
+              34,
+              58,
+              48,
+              44,
+              34,
+              108,
+              111,
+              99,
+              107,
+              101,
+              100,
+              95,
+              117,
+              110,
+              116,
+              105,
+              108,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              114,
+              101,
+              115,
+              101,
+              116,
+              95,
+              116,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              115,
+              104,
+              105,
+              112,
+              112,
+              105,
+              110,
+              103,
+              95,
+              97,
+              100,
+              100,
+              114,
+              101,
+              115,
+              115,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              112,
+              104,
+              111,
+              110,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 35,
+          "responseSize": 366
+        },
+        "id": "5a05894a-4c87-460d-8d85-b5c65e78c3da",
+        "assertions": [
+          {
+            "assertion": "User login succeeds",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "7137a56a-62e1-497c-a9a5-4196a63f5fab",
+          "length": 6,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "8c15f950-9971-4df1-a00e-8f247030bf82"
+        },
+        "item": {
+          "id": "70267e22-6784-4116-8d5c-f838e0ef250a",
+          "name": "Setup login: admin",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@eshop.com\",\"password\":\"{{adminPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a0fcfaa9-fbf4-42ed-a727-fe3751df29c5",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin login succeeds',()=>pm.response.to.have.status(200));",
+                  "if(pm.response.code===200) pm.collectionVariables.set('adminToken',pm.response.json().token);"
+                ],
+                "_lastExecutionId": "ad10a942-21fa-4b11-8a84-fe1be8b9bc5d"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "login"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120040"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "08d39828-615a-4716-bf95-6bfdc8e8ca07",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "50",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"email\":\"admin@eshop.com\",\"password\":\"Admin123!\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "8c89cf81-0e6f-4679-85fe-706e4136c168",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "371"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"173-U9vCVkHUK94Fw0TBMVt4QlNsnfI\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 07 Dec 2026 00:53:44 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              76,
+              111,
+              103,
+              105,
+              110,
+              32,
+              115,
+              117,
+              99,
+              99,
+              101,
+              115,
+              115,
+              102,
+              117,
+              108,
+              34,
+              44,
+              34,
+              116,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              34,
+              101,
+              121,
+              74,
+              104,
+              98,
+              71,
+              99,
+              105,
+              79,
+              105,
+              74,
+              73,
+              85,
+              122,
+              73,
+              49,
+              78,
+              105,
+              73,
+              115,
+              73,
+              110,
+              82,
+              53,
+              99,
+              67,
+              73,
+              54,
+              73,
+              107,
+              112,
+              88,
+              86,
+              67,
+              74,
+              57,
+              46,
+              101,
+              121,
+              74,
+              112,
+              90,
+              67,
+              73,
+              54,
+              77,
+              83,
+              119,
+              105,
+              99,
+              109,
+              57,
+              115,
+              90,
+              83,
+              73,
+              54,
+              73,
+              109,
+              70,
+              107,
+              98,
+              87,
+              108,
+              117,
+              73,
+              105,
+              119,
+              105,
+              97,
+              87,
+              70,
+              48,
+              73,
+              106,
+              111,
+              120,
+              78,
+              122,
+              107,
+              50,
+              78,
+              106,
+              65,
+              48,
+              79,
+              68,
+              73,
+              48,
+              102,
+              81,
+              46,
+              70,
+              112,
+              114,
+              95,
+              87,
+              114,
+              118,
+              57,
+              117,
+              70,
+              97,
+              50,
+              104,
+              72,
+              57,
+              110,
+              121,
+              110,
+              97,
+              87,
+              52,
+              67,
+              110,
+              75,
+              108,
+              71,
+              103,
+              86,
+              66,
+              71,
+              121,
+              111,
+              122,
+              57,
+              101,
+              110,
+              110,
+              80,
+              112,
+              76,
+              117,
+              115,
+              65,
+              34,
+              44,
+              34,
+              117,
+              115,
+              101,
+              114,
+              34,
+              58,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              65,
+              100,
+              109,
+              105,
+              110,
+              32,
+              85,
+              115,
+              101,
+              114,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              97,
+              100,
+              109,
+              105,
+              110,
+              64,
+              101,
+              115,
+              104,
+              111,
+              112,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              112,
+              97,
+              115,
+              115,
+              119,
+              111,
+              114,
+              100,
+              34,
+              58,
+              34,
+              65,
+              100,
+              109,
+              105,
+              110,
+              49,
+              50,
+              51,
+              33,
+              34,
+              44,
+              34,
+              114,
+              111,
+              108,
+              101,
+              34,
+              58,
+              34,
+              97,
+              100,
+              109,
+              105,
+              110,
+              34,
+              44,
+              34,
+              108,
+              111,
+              103,
+              105,
+              110,
+              95,
+              97,
+              116,
+              116,
+              101,
+              109,
+              112,
+              116,
+              115,
+              34,
+              58,
+              48,
+              44,
+              34,
+              108,
+              111,
+              99,
+              107,
+              101,
+              100,
+              95,
+              117,
+              110,
+              116,
+              105,
+              108,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              114,
+              101,
+              115,
+              101,
+              116,
+              95,
+              116,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              115,
+              104,
+              105,
+              112,
+              112,
+              105,
+              110,
+              103,
+              95,
+              97,
+              100,
+              100,
+              114,
+              101,
+              115,
+              115,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              44,
+              34,
+              112,
+              104,
+              111,
+              110,
+              101,
+              34,
+              58,
+              110,
+              117,
+              108,
+              108,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 371
+        },
+        "id": "70267e22-6784-4116-8d5c-f838e0ef250a",
+        "assertions": [
+          {
+            "assertion": "Admin login succeeds",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "869defbb-1f32-418d-9c6c-3820607d2f27",
+          "length": 6,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "d8e23a2a-bb80-4d0f-a3de-4194176a460e"
+        },
+        "item": {
+          "id": "3a48e29f-5eff-4927-887c-65d03c4c4e24",
+          "name": "Setup checkout cart",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "cart"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "any",
+                  "value": "{{userToken}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a24acf03-b34e-4c38-965d-32e0212dc71a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cart fixture accepted',()=>pm.response.to.have.status(200));"
+                ],
+                "_lastExecutionId": "352bdcf6-af51-4c66-a7fa-61d11e218896"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "cart"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120040"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTY2MDQ4MjN9.RZPt0mEY7s1iCD2oYAunleZG0y6ieN4q3b3hWoVaDN8",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "658d2676-5957-48d7-bc5b-f722c2b0f1fc",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "65",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "any",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTY2MDQ4MjN9.RZPt0mEY7s1iCD2oYAunleZG0y6ieN4q3b3hWoVaDN8",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "00f4d7b0-35c3-4494-bf43-e569c10ff1d5",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "27"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1b-TJwOU+vjK3qJFSNCd2YreHR6oao\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 07 Dec 2026 00:53:44 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              65,
+              100,
+              100,
+              101,
+              100,
+              32,
+              116,
+              111,
+              32,
+              99,
+              97,
+              114,
+              116,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 27
+        },
+        "id": "3a48e29f-5eff-4927-887c-65d03c4c4e24",
+        "assertions": [
+          {
+            "assertion": "Cart fixture accepted",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "ab22de83-4108-456e-8168-115292ed9da9",
+          "length": 6,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "e916f0df-87f8-43ae-b915-d6b9ba0dee5e"
+        },
+        "item": {
+          "id": "59e6bf94-9fcd-45f3-8e43-7d9f220140e8",
+          "name": "profile-001 — Valid complete profile update",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "users",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"HW06 User\",\"shipping_address\":\"1 Test Street\",\"phone\":\"0912345678\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "any",
+                  "value": "{{userToken}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5ab4bf23-b820-4ecc-b973-8b1076dfc41f",
+                "type": "text/javascript",
+                "exec": [
+                  "const cid=\"profile-001\";",
+                  "const expected=200;",
+                  "pm.test(cid+' returns expected status '+expected,()=>pm.response.to.have.status(expected));",
+                  "pm.test(cid+' response is JSON',()=>pm.response.to.be.json);",
+                  "if(pm.response.code===200){",
+                  "const b=pm.response.json();",
+                  "if(\"profile\"==='checkout') pm.test(cid+' checkout response schema',()=>{pm.expect(b).to.have.property('orderId');pm.expect(b.orderId).to.be.a('number');});",
+                  "else if(\"profile\"==='profile') pm.test(cid+' profile response schema',()=>pm.expect(b.message).to.eql('Profile updated'));",
+                  "else pm.test(cid+' coupon response schema',()=>{pm.expect(b.message).to.eql('Coupon created');pm.expect(b.id).to.be.a('number');});",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "}"
+                ],
+                "_lastExecutionId": "c59e1b08-3152-4827-bdf7-f6c564ecf0b6"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "users",
+              "me"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120040"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTY2MDQ4MjN9.RZPt0mEY7s1iCD2oYAunleZG0y6ieN4q3b3hWoVaDN8",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "3bcd7cea-0fb2-46d8-9184-5407fdebcdc3",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "76",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"name\":\"HW06 User\",\"shipping_address\":\"1 Test Street\",\"phone\":\"0912345678\"}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "any",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTY2MDQ4MjN9.RZPt0mEY7s1iCD2oYAunleZG0y6ieN4q3b3hWoVaDN8",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "49e3ddba-a7ae-4ea2-bded-c88955ce8c8a",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "29"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1d-UJLkf2hODOej1jO79CsDuHFWR0E\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 07 Dec 2026 00:53:44 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              102,
+              105,
+              108,
+              101,
+              32,
+              117,
+              112,
+              100,
+              97,
+              116,
+              101,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 29
+        },
+        "id": "59e6bf94-9fcd-45f3-8e43-7d9f220140e8",
+        "assertions": [
+          {
+            "assertion": "profile-001 returns expected status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "profile-001 response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "profile-001 profile response schema",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "8008db35-652d-4edf-adaf-2172c1db72b1",
+          "length": 6,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "c44145a0-0696-4345-aef1-a9dc5bf53652",
+          "scriptId": "f994705b-e7a6-4e1b-9be2-5486d8a8a9e1",
+          "execution": "6b567efc-0bac-4b27-b09e-b6a564624657"
+        },
+        "item": {
+          "id": "afbc47bd-779c-4318-93b2-c06bc1ad4cdb",
+          "name": "checkout-001 — Valid checkout with total from cart",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "checkout"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":30000000,\"shipping_address\":\"1 Test Street\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "any",
+                  "value": "{{userToken}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f994705b-e7a6-4e1b-9be2-5486d8a8a9e1",
+                "type": "text/javascript",
+                "exec": [
+                  "const cid=\"checkout-001\";",
+                  "const expected=200;",
+                  "pm.test(cid+' returns expected status '+expected,()=>pm.response.to.have.status(expected));",
+                  "pm.test(cid+' response is JSON',()=>pm.response.to.be.json);",
+                  "if(pm.response.code===200){",
+                  "const b=pm.response.json();",
+                  "if(\"checkout\"==='checkout') pm.test(cid+' checkout response schema',()=>{pm.expect(b).to.have.property('orderId');pm.expect(b.orderId).to.be.a('number');});",
+                  "else if(\"checkout\"==='profile') pm.test(cid+' profile response schema',()=>pm.expect(b.message).to.eql('Profile updated'));",
+                  "else pm.test(cid+' coupon response schema',()=>{pm.expect(b.message).to.eql('Coupon created');pm.expect(b.id).to.be.a('number');});",
+                  "if(b.orderId) pm.sendRequest({url:pm.collectionVariables.get('baseUrl')+'/api/orders/my-orders',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('userToken'),'X-Student-Id':pm.collectionVariables.get('studentId')}},(e,r)=>{pm.test(cid+' persisted order total is calculated by server',()=>{pm.expect(e).to.eql(null);const order=r.json().find(x=>x.id===b.orderId);pm.expect(order,'created order').to.exist;pm.expect(order.total_amount).to.eql(30000000);});pm.test(cid+' order starts pending and belongs to current user',()=>{const order=r.json().find(x=>x.id===b.orderId);pm.expect(order.status).to.eql('pending');pm.expect(order.user_id).to.eql(2);});});",
+                  "",
+                  "",
+                  "",
+                  "}"
+                ],
+                "_lastExecutionId": "6b567efc-0bac-4b27-b09e-b6a564624657"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "orders",
+              "my-orders"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTY2MDQ4MjN9.RZPt0mEY7s1iCD2oYAunleZG0y6ieN4q3b3hWoVaDN8"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120040"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e3a0c09e-9575-42a5-97a0-d3f8b0603d1d",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "fa53eeff-792c-4a7d-9f7d-d0d47b951657",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "135"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"87-6SPZWmHp9Nj6Rm90492ui9qlxns\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 07 Dec 2026 00:53:44 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              117,
+              115,
+              101,
+              114,
+              95,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              116,
+              111,
+              116,
+              97,
+              108,
+              95,
+              97,
+              109,
+              111,
+              117,
+              110,
+              116,
+              34,
+              58,
+              51,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              112,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              44,
+              34,
+              115,
+              104,
+              105,
+              112,
+              112,
+              105,
+              110,
+              103,
+              95,
+              97,
+              100,
+              100,
+              114,
+              101,
+              115,
+              115,
+              34,
+              58,
+              34,
+              49,
+              32,
+              84,
+              101,
+              115,
+              116,
+              32,
+              83,
+              116,
+              114,
+              101,
+              101,
+              116,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              55,
+              32,
+              48,
+              48,
+              58,
+              53,
+              51,
+              58,
+              52,
+              52,
+              34,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 135
+        },
+        "id": "cd810c4f-b1af-4dd4-857b-58ea618f037b",
+        "assertions": [
+          {
+            "assertion": "checkout-001 returns expected status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "checkout-001 response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "checkout-001 checkout response schema",
+            "skipped": false
+          },
+          {
+            "assertion": "checkout-001 persisted order total is calculated by server",
+            "skipped": false
+          },
+          {
+            "assertion": "checkout-001 order starts pending and belongs to current user",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "8008db35-652d-4edf-adaf-2172c1db72b1",
+          "length": 6,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "c44145a0-0696-4345-aef1-a9dc5bf53652",
+          "scriptId": "f994705b-e7a6-4e1b-9be2-5486d8a8a9e1",
+          "execution": "6b567efc-0bac-4b27-b09e-b6a564624657"
+        },
+        "item": {
+          "id": "afbc47bd-779c-4318-93b2-c06bc1ad4cdb",
+          "name": "checkout-001 — Valid checkout with total from cart",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "checkout"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":30000000,\"shipping_address\":\"1 Test Street\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "any",
+                  "value": "{{userToken}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f994705b-e7a6-4e1b-9be2-5486d8a8a9e1",
+                "type": "text/javascript",
+                "exec": [
+                  "const cid=\"checkout-001\";",
+                  "const expected=200;",
+                  "pm.test(cid+' returns expected status '+expected,()=>pm.response.to.have.status(expected));",
+                  "pm.test(cid+' response is JSON',()=>pm.response.to.be.json);",
+                  "if(pm.response.code===200){",
+                  "const b=pm.response.json();",
+                  "if(\"checkout\"==='checkout') pm.test(cid+' checkout response schema',()=>{pm.expect(b).to.have.property('orderId');pm.expect(b.orderId).to.be.a('number');});",
+                  "else if(\"checkout\"==='profile') pm.test(cid+' profile response schema',()=>pm.expect(b.message).to.eql('Profile updated'));",
+                  "else pm.test(cid+' coupon response schema',()=>{pm.expect(b.message).to.eql('Coupon created');pm.expect(b.id).to.be.a('number');});",
+                  "if(b.orderId) pm.sendRequest({url:pm.collectionVariables.get('baseUrl')+'/api/orders/my-orders',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('userToken'),'X-Student-Id':pm.collectionVariables.get('studentId')}},(e,r)=>{pm.test(cid+' persisted order total is calculated by server',()=>{pm.expect(e).to.eql(null);const order=r.json().find(x=>x.id===b.orderId);pm.expect(order,'created order').to.exist;pm.expect(order.total_amount).to.eql(30000000);});pm.test(cid+' order starts pending and belongs to current user',()=>{const order=r.json().find(x=>x.id===b.orderId);pm.expect(order.status).to.eql('pending');pm.expect(order.user_id).to.eql(2);});});",
+                  "",
+                  "",
+                  "",
+                  "}"
+                ],
+                "_lastExecutionId": "6b567efc-0bac-4b27-b09e-b6a564624657"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "orders",
+              "my-orders"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTY2MDQ4MjN9.RZPt0mEY7s1iCD2oYAunleZG0y6ieN4q3b3hWoVaDN8"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120040"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e3a0c09e-9575-42a5-97a0-d3f8b0603d1d",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "fa53eeff-792c-4a7d-9f7d-d0d47b951657",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "135"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"87-6SPZWmHp9Nj6Rm90492ui9qlxns\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 07 Dec 2026 00:53:44 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              117,
+              115,
+              101,
+              114,
+              95,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              116,
+              111,
+              116,
+              97,
+              108,
+              95,
+              97,
+              109,
+              111,
+              117,
+              110,
+              116,
+              34,
+              58,
+              51,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              44,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              112,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              34,
+              44,
+              34,
+              115,
+              104,
+              105,
+              112,
+              112,
+              105,
+              110,
+              103,
+              95,
+              97,
+              100,
+              100,
+              114,
+              101,
+              115,
+              115,
+              34,
+              58,
+              34,
+              49,
+              32,
+              84,
+              101,
+              115,
+              116,
+              32,
+              83,
+              116,
+              114,
+              101,
+              101,
+              116,
+              34,
+              44,
+              34,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              95,
+              97,
+              116,
+              34,
+              58,
+              34,
+              50,
+              48,
+              50,
+              54,
+              45,
+              49,
+              50,
+              45,
+              48,
+              55,
+              32,
+              48,
+              48,
+              58,
+              53,
+              51,
+              58,
+              52,
+              52,
+              34,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 135
+        },
+        "id": "cd810c4f-b1af-4dd4-857b-58ea618f037b",
+        "assertions": [
+          {
+            "assertion": "checkout-001 returns expected status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "checkout-001 response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "checkout-001 checkout response schema",
+            "skipped": false
+          },
+          {
+            "assertion": "checkout-001 persisted order total is calculated by server",
+            "skipped": false
+          },
+          {
+            "assertion": "checkout-001 order starts pending and belongs to current user",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "53e68a25-f406-47c3-b0f0-5d3c523f6c9d",
+          "length": 6,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "192bff41-d938-45a6-b092-f9b219af6732"
+        },
+        "item": {
+          "id": "e6884a65-cbc6-4923-bba4-115f48669bd9",
+          "name": "admin_coupon-001 — Admin creates valid percent coupon",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "admin",
+                "coupons"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\":\"HW06P001\",\"type\":\"percent\",\"discount_value\":10,\"min_order_amount\":0,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "any",
+                  "value": "{{adminToken}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "615023f5-c44a-4f38-925f-ac03022bda85",
+                "type": "text/javascript",
+                "exec": [
+                  "const cid=\"admin_coupon-001\";",
+                  "const expected=200;",
+                  "pm.test(cid+' returns expected status '+expected,()=>pm.response.to.have.status(expected));",
+                  "pm.test(cid+' response is JSON',()=>pm.response.to.be.json);",
+                  "if(pm.response.code===200){",
+                  "const b=pm.response.json();",
+                  "if(\"admin_coupon\"==='checkout') pm.test(cid+' checkout response schema',()=>{pm.expect(b).to.have.property('orderId');pm.expect(b.orderId).to.be.a('number');});",
+                  "else if(\"admin_coupon\"==='profile') pm.test(cid+' profile response schema',()=>pm.expect(b.message).to.eql('Profile updated'));",
+                  "else pm.test(cid+' coupon response schema',()=>{pm.expect(b.message).to.eql('Coupon created');pm.expect(b.id).to.be.a('number');});",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "}"
+                ],
+                "_lastExecutionId": "719b9198-5818-494a-893d-9f056a3374ca"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "admin",
+              "coupons"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Student-Id",
+              "value": "23120040"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2NjA0ODI0fQ.Fpr_Wrv9uFa2hH9nynaW4CnKlGgVBGyoz9ennPpLusA",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e035c790-e28e-48f3-b974-73b2488f0a95",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "125",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"code\":\"HW06P001\",\"type\":\"percent\",\"discount_value\":10,\"min_order_amount\":0,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "any",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk2NjA0ODI0fQ.Fpr_Wrv9uFa2hH9nynaW4CnKlGgVBGyoz9ennPpLusA",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "94b06ddb-3ec1-4138-b537-9ae2e2e91ca6",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "35"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"23-Ud55fv6zrzVhIg7PSB5HFaTsrgQ\""
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 07 Dec 2026 00:53:44 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              67,
+              111,
+              117,
+              112,
+              111,
+              110,
+              32,
+              99,
+              114,
+              101,
+              97,
+              116,
+              101,
+              100,
+              34,
+              44,
+              34,
+              105,
+              100,
+              34,
+              58,
+              53,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 35
+        },
+        "id": "e6884a65-cbc6-4923-bba4-115f48669bd9",
+        "assertions": [
+          {
+            "assertion": "admin_coupon-001 returns expected status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "admin_coupon-001 response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "admin_coupon-001 coupon response schema",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 1008
+    },
+    "failures": [],
+    "error": null
+  }
+}

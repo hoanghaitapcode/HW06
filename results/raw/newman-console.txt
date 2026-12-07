@@ -1,0 +1,1449 @@
+(node:19048) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+23120040_HW06_API_Testing
+
+→ Setup login: user
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 34ms]
+  √  User login succeeds
+
+→ Setup login: admin
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 5ms]
+  √  Admin login succeeds
+
+→ Setup checkout cart
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/cart [200 OK, 294B, 3ms]
+  √  Cart fixture accepted
+
+→ profile-001 — Valid complete profile update
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 11ms]
+  √  profile-001 returns expected status 200
+  √  profile-001 response is JSON
+  √  profile-001 profile response schema
+
+→ profile-002 — Valid 11-digit phone
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  √  profile-002 returns expected status 200
+  √  profile-002 response is JSON
+  √  profile-002 profile response schema
+
+→ profile-003 — Phone starts with nonzero
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  1. profile-003 returns expected status 400
+  √  profile-003 response is JSON
+  √  profile-003 profile response schema
+
+→ profile-004 — Phone shorter than 10 digits
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  2. profile-004 returns expected status 400
+  √  profile-004 response is JSON
+  √  profile-004 profile response schema
+
+→ profile-005 — Phone longer than 11 digits
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  3. profile-005 returns expected status 400
+  √  profile-005 response is JSON
+  √  profile-005 profile response schema
+
+→ profile-006 — Phone contains letters
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  4. profile-006 returns expected status 400
+  √  profile-006 response is JSON
+  √  profile-006 profile response schema
+
+→ profile-007 — Phone contains punctuation
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 8ms]
+  5. profile-007 returns expected status 400
+  √  profile-007 response is JSON
+  √  profile-007 profile response schema
+
+→ profile-008 — Empty name
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  6. profile-008 returns expected status 400
+  √  profile-008 response is JSON
+  √  profile-008 profile response schema
+
+→ profile-009 — Whitespace-only name
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  7. profile-009 returns expected status 400
+  √  profile-009 response is JSON
+  √  profile-009 profile response schema
+
+→ profile-010 — Missing name
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  8. profile-010 returns expected status 400
+  √  profile-010 response is JSON
+  √  profile-010 profile response schema
+
+→ profile-011 — Missing shipping address
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  9. profile-011 returns expected status 400
+  √  profile-011 response is JSON
+  √  profile-011 profile response schema
+
+→ profile-012 — Missing phone
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+ 10. profile-012 returns expected status 400
+  √  profile-012 response is JSON
+  √  profile-012 profile response schema
+
+→ profile-013 — Empty request object
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 11. profile-013 returns expected status 400
+  √  profile-013 response is JSON
+  √  profile-013 profile response schema
+
+→ profile-014 — Null request body
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+ 12. profile-014 returns expected status 400
+  √  profile-014 response is JSON
+  √  profile-014 profile response schema
+
+→ profile-015 — Name at representative long boundary
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  √  profile-015 returns expected status 200
+  √  profile-015 response is JSON
+  √  profile-015 profile response schema
+
+→ profile-016 — SQL injection payload in name is stored as data
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  √  profile-016 returns expected status 200
+  √  profile-016 response is JSON
+  √  profile-016 profile response schema
+
+→ profile-017 — HTML payload in name is accepted only as data
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  √  profile-017 returns expected status 200
+  √  profile-017 response is JSON
+  √  profile-017 profile response schema
+
+→ profile-018 — Attempt to change email is ignored
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  √  profile-018 returns expected status 200
+  √  profile-018 response is JSON
+  √  profile-018 profile response schema
+  GET http://localhost:3000/api/users/me [200 OK, 471B, 2ms]
+  √  profile-018 email remains unchanged
+
+→ profile-019 — Attempt to escalate role to admin
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 13. profile-019 returns expected status 403
+  √  profile-019 response is JSON
+  √  profile-019 profile response schema
+  GET http://localhost:3000/api/users/me [200 OK, 472B, 2ms]
+ 14. profile-019 role remains user
+
+→ profile-020 — Attempt to set arbitrary role
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 15. profile-020 returns expected status 403
+  √  profile-020 response is JSON
+  √  profile-020 profile response schema
+
+→ profile-021 — Unauthenticated request is rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [401 Unauthorized, 301B, 2ms]
+  √  profile-021 returns expected status 401
+  √  profile-021 response is JSON
+
+→ profile-022 — Malformed JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [403 Forbidden, 295B, 3ms]
+  √  profile-022 returns expected status 403
+  √  profile-022 response is JSON
+
+→ profile-023 — Expired JWT is rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [403 Forbidden, 295B, 3ms]
+  √  profile-023 returns expected status 403
+  √  profile-023 response is JSON
+
+→ profile-024 — Null phone is rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 9ms]
+ 16. profile-024 returns expected status 400
+  √  profile-024 response is JSON
+  √  profile-024 profile response schema
+
+→ profile-025 — Null name is rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 17. profile-025 returns expected status 400
+  √  profile-025 response is JSON
+  √  profile-025 profile response schema
+
+→ profile-026 — Null address is rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 18. profile-026 returns expected status 400
+  √  profile-026 response is JSON
+  √  profile-026 profile response schema
+
+→ profile-027 — Numeric phone is rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 19. profile-027 returns expected status 400
+  √  profile-027 response is JSON
+  √  profile-027 profile response schema
+
+→ profile-028 — Numeric name is rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 20. profile-028 returns expected status 400
+  √  profile-028 response is JSON
+  √  profile-028 profile response schema
+
+→ profile-029 — Extra unknown property does not alter account
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  √  profile-029 returns expected status 200
+  √  profile-029 response is JSON
+  √  profile-029 profile response schema
+
+→ profile-030 — Address with Unicode text
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  √  profile-030 returns expected status 200
+  √  profile-030 response is JSON
+  √  profile-030 profile response schema
+
+→ profile-031 — Student review candidate: preserve existing profile on invalid phone
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 21. profile-031 returns expected status 400
+  √  profile-031 response is JSON
+  √  profile-031 profile response schema
+
+→ profile-032 — Student review candidate: ensure email remains unchanged
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  √  profile-032 returns expected status 200
+  √  profile-032 response is JSON
+  √  profile-032 profile response schema
+
+→ profile-033 — Student review candidate: role escalation must not persist
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 22. profile-033 returns expected status 403
+  √  profile-033 response is JSON
+  √  profile-033 profile response schema
+
+→ profile-034 — Student review candidate: inject SQL in address
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  √  profile-034 returns expected status 200
+  √  profile-034 response is JSON
+  √  profile-034 profile response schema
+
+→ profile-035 — Student review candidate: profile is scoped to token owner
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  √  profile-035 returns expected status 200
+  √  profile-035 response is JSON
+  √  profile-035 profile response schema
+
+→ profile-036 — Malformed body type
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  PUT http://localhost:3000/api/users/me [400 Bad Request, 1.62kB, 3ms]
+  √  profile-036 returns expected status 400
+ 23. profile-036 response is JSON
+
+→ checkout-001 — Valid checkout with total from cart
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  √  checkout-001 returns expected status 200
+  √  checkout-001 response is JSON
+  √  checkout-001 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 403B, 2ms]
+  √  checkout-001 persisted order total is calculated by server
+  √  checkout-001 order starts pending and belongs to current user
+
+→ checkout-002 — Zero client total is replaced by server-calculated cart total
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 7ms]
+  √  checkout-002 returns expected status 200
+  √  checkout-002 response is JSON
+  √  checkout-002 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 531B, 3ms]
+ 24. checkout-002 persisted order total is calculated by server
+  √  checkout-002 order starts pending and belongs to current user
+
+→ checkout-003 — Negative client total is replaced by server-calculated cart total
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 6ms]
+  √  checkout-003 returns expected status 200
+  √  checkout-003 response is JSON
+  √  checkout-003 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 659B, 3ms]
+ 25. checkout-003 persisted order total is calculated by server
+  √  checkout-003 order starts pending and belongs to current user
+
+→ checkout-004 — Client total mismatch is replaced by server-calculated cart total
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 6ms]
+  √  checkout-004 returns expected status 200
+  √  checkout-004 response is JSON
+  √  checkout-004 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 786B, 3ms]
+ 26. checkout-004 persisted order total is calculated by server
+  √  checkout-004 order starts pending and belongs to current user
+
+→ checkout-005 — Very large client total is replaced by server-calculated cart total
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  √  checkout-005 returns expected status 200
+  √  checkout-005 response is JSON
+  √  checkout-005 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 924B, 2ms]
+ 27. checkout-005 persisted order total is calculated by server
+  √  checkout-005 order starts pending and belongs to current user
+
+→ checkout-006 — Fractional client total is replaced by server-calculated cart total
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 6ms]
+  √  checkout-006 returns expected status 200
+  √  checkout-006 response is JSON
+  √  checkout-006 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 1.05kB, 1ms]
+ 28. checkout-006 persisted order total is calculated by server
+  √  checkout-006 order starts pending and belongs to current user
+
+→ checkout-007 — Numeric string total is replaced by server-calculated cart total
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 6ms]
+  √  checkout-007 returns expected status 200
+  √  checkout-007 response is JSON
+  √  checkout-007 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 1.19kB, 3ms]
+  √  checkout-007 persisted order total is calculated by server
+  √  checkout-007 order starts pending and belongs to current user
+
+→ checkout-008 — Missing total is calculated from cart
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  √  checkout-008 returns expected status 200
+  √  checkout-008 response is JSON
+  √  checkout-008 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 1.32kB, 3ms]
+ 29. checkout-008 persisted order total is calculated by server
+  √  checkout-008 order starts pending and belongs to current user
+
+→ checkout-009 — Null total is calculated from cart
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 4ms]
+  √  checkout-009 returns expected status 200
+  √  checkout-009 response is JSON
+  √  checkout-009 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 1.45kB, 3ms]
+ 30. checkout-009 persisted order total is calculated by server
+  √  checkout-009 order starts pending and belongs to current user
+
+→ checkout-010 — Missing shipping address rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+ 31. checkout-010 returns expected status 400
+  √  checkout-010 response is JSON
+  √  checkout-010 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 1.57kB, 2ms]
+  √  checkout-010 persisted order total is calculated by server
+  √  checkout-010 order starts pending and belongs to current user
+
+→ checkout-011 — Empty shipping address rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+ 32. checkout-011 returns expected status 400
+  √  checkout-011 response is JSON
+  √  checkout-011 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 1.7kB, 2ms]
+  √  checkout-011 persisted order total is calculated by server
+  √  checkout-011 order starts pending and belongs to current user
+
+→ checkout-012 — Whitespace shipping address rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+ 33. checkout-012 returns expected status 400
+  √  checkout-012 response is JSON
+  √  checkout-012 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 1.82kB, 3ms]
+  √  checkout-012 persisted order total is calculated by server
+  √  checkout-012 order starts pending and belongs to current user
+
+→ checkout-013 — Null shipping address rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+ 34. checkout-013 returns expected status 400
+  √  checkout-013 response is JSON
+  √  checkout-013 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 1.94kB, 3ms]
+  √  checkout-013 persisted order total is calculated by server
+  √  checkout-013 order starts pending and belongs to current user
+
+→ checkout-014 — Address must be string
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+ 35. checkout-014 returns expected status 400
+  √  checkout-014 response is JSON
+  √  checkout-014 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 2.07kB, 2ms]
+  √  checkout-014 persisted order total is calculated by server
+  √  checkout-014 order starts pending and belongs to current user
+
+→ checkout-015 — Empty checkout body rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+ 36. checkout-015 returns expected status 400
+  √  checkout-015 response is JSON
+  √  checkout-015 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 2.19kB, 3ms]
+ 37. checkout-015 persisted order total is calculated by server
+  √  checkout-015 order starts pending and belongs to current user
+
+→ checkout-016 — Null checkout body rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+ 38. checkout-016 returns expected status 400
+  √  checkout-016 response is JSON
+  √  checkout-016 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 2.31kB, 3ms]
+ 39. checkout-016 persisted order total is calculated by server
+  √  checkout-016 order starts pending and belongs to current user
+
+→ checkout-017 — Unauthenticated checkout rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [401 Unauthorized, 301B, 2ms]
+  √  checkout-017 returns expected status 401
+  √  checkout-017 response is JSON
+
+→ checkout-018 — Malformed JWT checkout rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [403 Forbidden, 295B, 3ms]
+  √  checkout-018 returns expected status 403
+  √  checkout-018 response is JSON
+
+→ checkout-019 — Expired JWT checkout rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [403 Forbidden, 295B, 2ms]
+  √  checkout-019 returns expected status 403
+  √  checkout-019 response is JSON
+
+→ checkout-020 — Client-supplied user_id cannot impersonate another user
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 9ms]
+  √  checkout-020 returns expected status 200
+  √  checkout-020 response is JSON
+  √  checkout-020 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 2.44kB, 2ms]
+  √  checkout-020 persisted order total is calculated by server
+  √  checkout-020 order starts pending and belongs to current user
+
+→ checkout-021 — Client-supplied status cannot create confirmed order
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  checkout-021 returns expected status 200
+  √  checkout-021 response is JSON
+  √  checkout-021 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 2.58kB, 2ms]
+  √  checkout-021 persisted order total is calculated by server
+  √  checkout-021 order starts pending and belongs to current user
+
+→ checkout-022 — Client-supplied order id is ignored
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  checkout-022 returns expected status 200
+  √  checkout-022 response is JSON
+  √  checkout-022 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 2.71kB, 3ms]
+  √  checkout-022 persisted order total is calculated by server
+  √  checkout-022 order starts pending and belongs to current user
+
+→ checkout-023 — HTML in address is stored as data
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  checkout-023 returns expected status 200
+  √  checkout-023 response is JSON
+  √  checkout-023 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 2.86kB, 3ms]
+  √  checkout-023 persisted order total is calculated by server
+  √  checkout-023 order starts pending and belongs to current user
+
+→ checkout-024 — SQL injection address remains inert data
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  checkout-024 returns expected status 200
+  √  checkout-024 response is JSON
+  √  checkout-024 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 3.01kB, 3ms]
+  √  checkout-024 persisted order total is calculated by server
+  √  checkout-024 order starts pending and belongs to current user
+
+→ checkout-025 — Unicode shipping address accepted
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 10ms]
+  √  checkout-025 returns expected status 200
+  √  checkout-025 response is JSON
+  √  checkout-025 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 3.17kB, 3ms]
+  √  checkout-025 persisted order total is calculated by server
+  √  checkout-025 order starts pending and belongs to current user
+
+→ checkout-026 — Address at 255 characters
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  checkout-026 returns expected status 200
+  √  checkout-026 response is JSON
+  √  checkout-026 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 3.54kB, 2ms]
+  √  checkout-026 persisted order total is calculated by server
+  √  checkout-026 order starts pending and belongs to current user
+
+→ checkout-027 — Address over 255 characters rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+ 40. checkout-027 returns expected status 400
+  √  checkout-027 response is JSON
+  √  checkout-027 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 3.92kB, 2ms]
+  √  checkout-027 persisted order total is calculated by server
+  √  checkout-027 order starts pending and belongs to current user
+
+→ checkout-028 — Unsupported content type rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [500 Internal Server Error, 1.8kB, 4ms]
+ 41. checkout-028 returns expected status 415
+ 42. checkout-028 response is JSON
+
+→ checkout-029 — Array body rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+ 43. checkout-029 returns expected status 400
+  √  checkout-029 response is JSON
+  √  checkout-029 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 4.04kB, 2ms]
+ 44. checkout-029 persisted order total is calculated by server
+  √  checkout-029 order starts pending and belongs to current user
+
+→ checkout-030 — Student review candidate: ensure cart empties after success
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  checkout-030 returns expected status 200
+  √  checkout-030 response is JSON
+  √  checkout-030 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders   GET http://localhost:3000/api/cart [200 OK, 4.18kB, 2ms]
+  √  checkout-030 persisted order total is calculated by server
+  √  checkout-030 order starts pending and belongs to current user
+[200 OK, 334B, 8ms]
+ 45. checkout-030 successful checkout clears cart
+
+→ checkout-031 — Student review candidate: parallel checkout creates one valid order per request
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  checkout-031 returns expected status 200
+  √  checkout-031 response is JSON
+  √  checkout-031 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 4.31kB, 2ms]
+  √  checkout-031 persisted order total is calculated by server
+  √  checkout-031 order starts pending and belongs to current user
+
+→ checkout-032 — Student review candidate: repeated checkout creates an order using server-calculated total
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  checkout-032 returns expected status 200
+  √  checkout-032 response is JSON
+  √  checkout-032 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 4.45kB, 4ms]
+  √  checkout-032 persisted order total is calculated by server
+  √  checkout-032 order starts pending and belongs to current user
+
+→ checkout-033 — Student review candidate: total is recalculated from item quantities
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+ 46. checkout-033 returns expected status 400
+  √  checkout-033 response is JSON
+  √  checkout-033 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 4.58kB, 2ms]
+ 47. checkout-033 persisted order total is calculated by server
+  √  checkout-033 order starts pending and belongs to current user
+
+→ checkout-034 — Student review candidate: checkout response has order identifier
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  √  checkout-034 returns expected status 200
+  √  checkout-034 response is JSON
+  √  checkout-034 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 4.71kB, 3ms]
+  √  checkout-034 persisted order total is calculated by server
+  √  checkout-034 order starts pending and belongs to current user
+
+→ checkout-035 — Body with unknown properties does not override order owner
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  √  checkout-035 returns expected status 200
+  √  checkout-035 response is JSON
+  √  checkout-035 checkout response schema
+  GET http://localhost:3000/api/orders/my-orders [200 OK, 4.85kB, 2ms]
+  √  checkout-035 persisted order total is calculated by server
+  √  checkout-035 order starts pending and belongs to current user
+
+→ admin_coupon-001 — Admin creates valid percent coupon
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 6ms]
+  √  admin_coupon-001 returns expected status 200
+  √  admin_coupon-001 response is JSON
+  √  admin_coupon-001 coupon response schema
+
+→ admin_coupon-002 — Admin creates valid fixed coupon
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 5ms]
+  √  admin_coupon-002 returns expected status 200
+  √  admin_coupon-002 response is JSON
+  √  admin_coupon-002 coupon response schema
+
+→ admin_coupon-003 — Missing code rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 5ms]
+ 48. admin_coupon-003 returns expected status 400
+  √  admin_coupon-003 response is JSON
+  √  admin_coupon-003 coupon response schema
+
+→ admin_coupon-004 — Empty code rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 5ms]
+ 49. admin_coupon-004 returns expected status 400
+  √  admin_coupon-004 response is JSON
+  √  admin_coupon-004 coupon response schema
+
+→ admin_coupon-005 — Duplicate code rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [500 Internal Server Error, 355B, 3ms]
+ 50. admin_coupon-005 returns expected status 409
+  √  admin_coupon-005 response is JSON
+
+→ admin_coupon-006 — Missing type rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 302B, 5ms]
+ 51. admin_coupon-006 returns expected status 400
+  √  admin_coupon-006 response is JSON
+  √  admin_coupon-006 coupon response schema
+
+→ admin_coupon-007 — Unsupported type rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 52. admin_coupon-007 returns expected status 400
+  √  admin_coupon-007 response is JSON
+  √  admin_coupon-007 coupon response schema
+
+→ admin_coupon-008 — Missing discount value rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 4ms]
+ 53. admin_coupon-008 returns expected status 400
+  √  admin_coupon-008 response is JSON
+  √  admin_coupon-008 coupon response schema
+
+→ admin_coupon-009 — Zero discount rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 54. admin_coupon-009 returns expected status 400
+  √  admin_coupon-009 response is JSON
+  √  admin_coupon-009 coupon response schema
+
+→ admin_coupon-010 — Negative discount rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 55. admin_coupon-010 returns expected status 400
+  √  admin_coupon-010 response is JSON
+  √  admin_coupon-010 coupon response schema
+
+→ admin_coupon-011 — Percent discount above 100 rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+ 56. admin_coupon-011 returns expected status 400
+  √  admin_coupon-011 response is JSON
+  √  admin_coupon-011 coupon response schema
+
+→ admin_coupon-012 — Fractional discount rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 4ms]
+ 57. admin_coupon-012 returns expected status 400
+  √  admin_coupon-012 response is JSON
+  √  admin_coupon-012 coupon response schema
+
+→ admin_coupon-013 — Missing minimum order rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 58. admin_coupon-013 returns expected status 400
+  √  admin_coupon-013 response is JSON
+  √  admin_coupon-013 coupon response schema
+
+→ admin_coupon-014 — Negative minimum order rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 59. admin_coupon-014 returns expected status 400
+  √  admin_coupon-014 response is JSON
+  √  admin_coupon-014 coupon response schema
+
+→ admin_coupon-015 — Missing expiry rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 60. admin_coupon-015 returns expected status 400
+  √  admin_coupon-015 response is JSON
+  √  admin_coupon-015 coupon response schema
+
+→ admin_coupon-016 — Malformed expiry rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 61. admin_coupon-016 returns expected status 400
+  √  admin_coupon-016 response is JSON
+  √  admin_coupon-016 coupon response schema
+
+→ admin_coupon-017 — Past expiry rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+ 62. admin_coupon-017 returns expected status 400
+  √  admin_coupon-017 response is JSON
+  √  admin_coupon-017 coupon response schema
+
+→ admin_coupon-018 — Missing per-user usage cap rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+ 63. admin_coupon-018 returns expected status 400
+  √  admin_coupon-018 response is JSON
+  √  admin_coupon-018 coupon response schema
+
+→ admin_coupon-019 — Zero per-user usage cap rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+ 64. admin_coupon-019 returns expected status 400
+  √  admin_coupon-019 response is JSON
+  √  admin_coupon-019 coupon response schema
+
+→ admin_coupon-020 — Negative per-user usage cap rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+ 65. admin_coupon-020 returns expected status 400
+  √  admin_coupon-020 response is JSON
+  √  admin_coupon-020 coupon response schema
+
+→ admin_coupon-021 — Unauthenticated admin coupon create rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [401 Unauthorized, 301B, 2ms]
+  √  admin_coupon-021 returns expected status 401
+  √  admin_coupon-021 response is JSON
+
+→ admin_coupon-022 — Malformed JWT rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [403 Forbidden, 295B, 2ms]
+  √  admin_coupon-022 returns expected status 403
+  √  admin_coupon-022 response is JSON
+
+→ admin_coupon-023 — Expired JWT rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [403 Forbidden, 295B, 2ms]
+  √  admin_coupon-023 returns expected status 403
+  √  admin_coupon-023 response is JSON
+
+→ admin_coupon-024 — Non-admin user token rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 66. admin_coupon-024 returns expected status 403
+  √  admin_coupon-024 response is JSON
+  √  admin_coupon-024 coupon response schema
+
+→ admin_coupon-025 — SQL injection in coupon code treated as literal
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+  √  admin_coupon-025 returns expected status 200
+  √  admin_coupon-025 response is JSON
+  √  admin_coupon-025 coupon response schema
+
+→ admin_coupon-026 — HTML-like coupon code does not execute
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  admin_coupon-026 returns expected status 200
+  √  admin_coupon-026 response is JSON
+  √  admin_coupon-026 coupon response schema
+
+→ admin_coupon-027 — Extra role field does not change caller role
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  admin_coupon-027 returns expected status 200
+  √  admin_coupon-027 response is JSON
+  √  admin_coupon-027 coupon response schema
+
+→ admin_coupon-028 — Null request body rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 67. admin_coupon-028 returns expected status 400
+  √  admin_coupon-028 response is JSON
+  √  admin_coupon-028 coupon response schema
+
+→ admin_coupon-029 — Array request body rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 68. admin_coupon-029 returns expected status 400
+  √  admin_coupon-029 response is JSON
+  √  admin_coupon-029 coupon response schema
+
+→ admin_coupon-030 — Numeric coupon code rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 69. admin_coupon-030 returns expected status 400
+  √  admin_coupon-030 response is JSON
+  √  admin_coupon-030 coupon response schema
+
+→ admin_coupon-031 — Student review candidate: lower expiry boundary
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+ 70. admin_coupon-031 returns expected status 400
+  √  admin_coupon-031 response is JSON
+  √  admin_coupon-031 coupon response schema
+
+→ admin_coupon-032 — Student review candidate: max percent 100 is accepted
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 6ms]
+  √  admin_coupon-032 returns expected status 200
+  √  admin_coupon-032 response is JSON
+  √  admin_coupon-032 coupon response schema
+
+→ admin_coupon-033 — Student review candidate: very long code is rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 4ms]
+ 71. admin_coupon-033 returns expected status 400
+  √  admin_coupon-033 response is JSON
+  √  admin_coupon-033 coupon response schema
+
+→ admin_coupon-034 — Student review candidate: malformed extreme values rejected
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+ 72. admin_coupon-034 returns expected status 400
+  √  admin_coupon-034 response is JSON
+  √  admin_coupon-034 coupon response schema
+
+→ admin_coupon-035 — Student review candidate: coupon code cannot impersonate ownership
+  ┌
+  │ 'X-Student-Id:', '23120040'
+  └
+  POST http://localhost:3000/api/admin/coupons [200 OK, 303B, 5ms]
+  √  admin_coupon-035 returns expected status 200
+  √  admin_coupon-035 response is JSON
+  √  admin_coupon-035 coupon response schema
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             143 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             109 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             109 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             374 │              72 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 8.9s                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 76.66kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 1ms, max: 34ms, s.d.: 2ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                       [39m
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 01.  AssertionError  profile-003 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-003 — Phone starts with nonzero"                                             
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 02.  AssertionError  profile-004 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-004 — Phone shorter than 10 digits"                                          
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 03.  AssertionError  profile-005 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-005 — Phone longer than 11 digits"                                           
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 04.  AssertionError  profile-006 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-006 — Phone contains letters"                                                
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 05.  AssertionError  profile-007 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-007 — Phone contains punctuation"                                            
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 06.  AssertionError  profile-008 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-008 — Empty name"                                                            
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 07.  AssertionError  profile-009 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-009 — Whitespace-only name"                                                  
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 08.  AssertionError  profile-010 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-010 — Missing name"                                                          
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 09.  AssertionError  profile-011 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-011 — Missing shipping address"                                              
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 10.  AssertionError  profile-012 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-012 — Missing phone"                                                         
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 11.  AssertionError  profile-013 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-013 — Empty request object"                                                  
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 12.  AssertionError  profile-014 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-014 — Null request body"                                                     
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 13.  AssertionError  profile-019 returns expected status 403                                                      
+                      expected response to have status code 403 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-019 — Attempt to escalate role to admin"                                     
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 14.  AssertionError  profile-019 role remains user                                                                
+                      expected 'admin' to deeply equal 'user'                                                      
+                      at assertion:3 in test-script                                                                
+                      inside "profile-019 — Attempt to escalate role to admin"                                     
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 15.  AssertionError  profile-020 returns expected status 403                                                      
+                      expected response to have status code 403 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-020 — Attempt to set arbitrary role"                                         
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 16.  AssertionError  profile-024 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-024 — Null phone is rejected"                                                
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 17.  AssertionError  profile-025 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-025 — Null name is rejected"                                                 
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 18.  AssertionError  profile-026 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-026 — Null address is rejected"                                              
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 19.  AssertionError  profile-027 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-027 — Numeric phone is rejected"                                             
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 20.  AssertionError  profile-028 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-028 — Numeric name is rejected"                                              
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 21.  AssertionError  profile-031 returns expected status 400                                                      
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-031 — Student review candidate: preserve existing profile on invalid phone"  
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 22.  AssertionError  profile-033 returns expected status 403                                                      
+                      expected response to have status code 403 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "profile-033 — Student review candidate: role escalation must not persist"            
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 23.  AssertionError  profile-036 response is JSON                                                                 
+                      expected response body to be a valid json but got error Unexpected token '<' at 1:1          
+                      at assertion:1 in test-script                                                                
+                      inside "profile-036 — Malformed body type"                                                   
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 24.  AssertionError  checkout-002 persisted order total is calculated by server                                   
+                      expected +0 to deeply equal 30000000                                                         
+                      at assertion:3 in test-script                                                                
+                      inside "checkout-002 — Zero client total is replaced by server-calculated cart total"        
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 25.  AssertionError  checkout-003 persisted order total is calculated by server                                   
+                      expected -1 to deeply equal 30000000                                                         
+                      at assertion:3 in test-script                                                                
+                      inside "checkout-003 — Negative client total is replaced by server-calculated cart total"    
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 26.  AssertionError  checkout-004 persisted order total is calculated by server                                   
+                      expected 1 to deeply equal 30000000                                                          
+                      at assertion:3 in test-script                                                                
+                      inside "checkout-004 — Client total mismatch is replaced by server-calculated cart total"    
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 27.  AssertionError  checkout-005 persisted order total is calculated by server                                   
+                      expected 999999999999 to deeply equal 30000000                                               
+                      at assertion:3 in test-script                                                                
+                      inside "checkout-005 — Very large client total is replaced by server-calculated cart total"  
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 28.  AssertionError  checkout-006 persisted order total is calculated by server                                   
+                      expected 10.5 to deeply equal 30000000                                                       
+                      at assertion:3 in test-script                                                                
+                      inside "checkout-006 — Fractional client total is replaced by server-calculated cart total"  
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 29.  AssertionError  checkout-008 persisted order total is calculated by server                                   
+                      expected null to deeply equal 30000000                                                       
+                      at assertion:3 in test-script                                                                
+                      inside "checkout-008 — Missing total is calculated from cart"                                
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 30.  AssertionError  checkout-009 persisted order total is calculated by server                                   
+                      expected null to deeply equal 30000000                                                       
+                      at assertion:3 in test-script                                                                
+                      inside "checkout-009 — Null total is calculated from cart"                                   
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 31.  AssertionError  checkout-010 returns expected status 400                                                     
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "checkout-010 — Missing shipping address rejected"                                    
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 32.  AssertionError  checkout-011 returns expected status 400                                                     
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "checkout-011 — Empty shipping address rejected"                                      
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 33.  AssertionError  checkout-012 returns expected status 400                                                     
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "checkout-012 — Whitespace shipping address rejected"                                 
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 34.  AssertionError  checkout-013 returns expected status 400                                                     
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "checkout-013 — Null shipping address rejected"                                       
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 35.  AssertionError  checkout-014 returns expected status 400                                                     
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "checkout-014 — Address must be string"                                               
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 36.  AssertionError  checkout-015 returns expected status 400                                                     
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "checkout-015 — Empty checkout body rejected"                                         
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 37.  AssertionError  checkout-015 persisted order total is calculated by server                                   
+                      expected null to deeply equal 30000000                                                       
+                      at assertion:3 in test-script                                                                
+                      inside "checkout-015 — Empty checkout body rejected"                                         
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 38.  AssertionError  checkout-016 returns expected status 400                                                     
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "checkout-016 — Null checkout body rejected"                                          
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 39.  AssertionError  checkout-016 persisted order total is calculated by server                                   
+                      expected null to deeply equal 30000000                                                       
+                      at assertion:3 in test-script                                                                
+                      inside "checkout-016 — Null checkout body rejected"                                          
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 40.  AssertionError  checkout-027 returns expected status 400                                                     
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "checkout-027 — Address over 255 characters rejected"                                 
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 41.  AssertionError  checkout-028 returns expected status 415                                                     
+                      expected response to have status code 415 but got 500                                        
+                      at assertion:0 in test-script                                                                
+                      inside "checkout-028 — Unsupported content type rejected"                                    
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 42.  AssertionError  checkout-028 response is JSON                                                                
+                      expected response body to be a valid json but got error Unexpected token '<' at 1:1          
+                      at assertion:1 in test-script                                                                
+                      inside "checkout-028 — Unsupported content type rejected"                                    
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 43.  AssertionError  checkout-029 returns expected status 400                                                     
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "checkout-029 — Array body rejected"                                                  
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 44.  AssertionError  checkout-029 persisted order total is calculated by server                                   
+                      expected null to deeply equal 30000000                                                       
+                      at assertion:3 in test-script                                                                
+                      inside "checkout-029 — Array body rejected"                                                  
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 45.  AssertionError  checkout-030 successful checkout clears cart                                                 
+                      expected [ { id: 1, …(3) } ] to have a length of +0 but got 1                                
+                      at assertion:5 in test-script                                                                
+                      inside "checkout-030 — Student review candidate: ensure cart empties after success"          
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 46.  AssertionError  checkout-033 returns expected status 400                                                     
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "checkout-033 — Student review candidate: total is recalculated from item quantities" 
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 47.  AssertionError  checkout-033 persisted order total is calculated by server                                   
+                      expected 1 to deeply equal 30000000                                                          
+                      at assertion:3 in test-script                                                                
+                      inside "checkout-033 — Student review candidate: total is recalculated from item quantities" 
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 48.  AssertionError  admin_coupon-003 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-003 — Missing code rejected"                                            
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 49.  AssertionError  admin_coupon-004 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-004 — Empty code rejected"                                              
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 50.  AssertionError  admin_coupon-005 returns expected status 409                                                 
+                      expected response to have status code 409 but got 500                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-005 — Duplicate code rejected"                                          
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 51.  AssertionError  admin_coupon-006 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-006 — Missing type rejected"                                            
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 52.  AssertionError  admin_coupon-007 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-007 — Unsupported type rejected"                                        
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 53.  AssertionError  admin_coupon-008 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-008 — Missing discount value rejected"                                  
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 54.  AssertionError  admin_coupon-009 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-009 — Zero discount rejected"                                           
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 55.  AssertionError  admin_coupon-010 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-010 — Negative discount rejected"                                       
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 56.  AssertionError  admin_coupon-011 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-011 — Percent discount above 100 rejected"                              
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 57.  AssertionError  admin_coupon-012 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-012 — Fractional discount rejected"                                     
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 58.  AssertionError  admin_coupon-013 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-013 — Missing minimum order rejected"                                   
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 59.  AssertionError  admin_coupon-014 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-014 — Negative minimum order rejected"                                  
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 60.  AssertionError  admin_coupon-015 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-015 — Missing expiry rejected"                                          
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 61.  AssertionError  admin_coupon-016 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-016 — Malformed expiry rejected"                                        
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 62.  AssertionError  admin_coupon-017 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-017 — Past expiry rejected"                                             
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 63.  AssertionError  admin_coupon-018 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-018 — Missing per-user usage cap rejected"                              
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 64.  AssertionError  admin_coupon-019 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-019 — Zero per-user usage cap rejected"                                 
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 65.  AssertionError  admin_coupon-020 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-020 — Negative per-user usage cap rejected"                             
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 66.  AssertionError  admin_coupon-024 returns expected status 403                                                 
+                      expected response to have status code 403 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-024 — Non-admin user token rejected"                                    
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 67.  AssertionError  admin_coupon-028 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-028 — Null request body rejected"                                       
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 68.  AssertionError  admin_coupon-029 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-029 — Array request body rejected"                                      
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 69.  AssertionError  admin_coupon-030 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-030 — Numeric coupon code rejected"                                     
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 70.  AssertionError  admin_coupon-031 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-031 — Student review candidate: lower expiry boundary"                  
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 71.  AssertionError  admin_coupon-033 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-033 — Student review candidate: very long code is rejected"             
+[90m     [39m[90m                [39m[90m                                                                                              [39m
+ 72.  AssertionError  admin_coupon-034 returns expected status 400                                                 
+                      expected response to have status code 400 but got 200                                        
+                      at assertion:0 in test-script                                                                
+                      inside "admin_coupon-034 — Student review candidate: malformed extreme values rejected"      
