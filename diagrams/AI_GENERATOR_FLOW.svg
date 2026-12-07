@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120">
+<defs><marker id="arrow" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 z" fill="#526B83"/></marker><filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#102A43" flood-opacity="0.12"/></filter></defs>
+<rect width="100%" height="100%" fill="#F7FAFD"/>
+<text x="90" y="66" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#17324D">AI-Assisted API Test Generation and Validation</text>
+<text x="90" y="108" font-family="Arial,sans-serif" font-size="20" fill="#526B83">HW06 flow: from documented behavior to reviewed execution evidence</text>
+<line x1="450" y1="280" x2="530" y2="280" stroke="#526B83" stroke-width="6" marker-end="url(#arrow)"/>
+<line x1="890" y1="280" x2="970" y2="280" stroke="#526B83" stroke-width="6" marker-end="url(#arrow)"/>
+<line x1="1330" y1="280" x2="1410" y2="280" stroke="#526B83" stroke-width="6" marker-end="url(#arrow)"/>
+<line x1="1590" y1="410" x2="1590" y2="625" stroke="#526B83" stroke-width="6" marker-end="url(#arrow)"/>
+<line x1="1410" y1="755" x2="1330" y2="755" stroke="#526B83" stroke-width="6" marker-end="url(#arrow)"/>
+<line x1="970" y1="755" x2="890" y2="755" stroke="#526B83" stroke-width="6" marker-end="url(#arrow)"/>
+<line x1="530" y1="755" x2="450" y2="755" stroke="#526B83" stroke-width="6" marker-end="url(#arrow)"/>
+<path d="M710 625 C710 520 940 500 1160 500 C1370 500 1590 485 1590 410" fill="none" stroke="#B36A13" stroke-width="5" stroke-dasharray="12 10" marker-end="url(#arrow)"/>
+<rect x="930" y="458" width="455" height="42" rx="18" fill="#F7FAFD"/><text x="1157" y="486" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="600" fill="#9A5B13">Feedback: revise cases using reviewed results</text>
+<rect x="90" y="150" width="360" height="260" rx="24" fill="#E9F2FF" stroke="#2463A6" stroke-width="3" filter="url(#shadow)"/>
+<circle cx="132" cy="193" r="24" fill="#2463A6"/><text x="132" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">1</text>
+<text x="168" y="201" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17324D">Test basis</text>
+<text x="118" y="265" font-family="Arial,sans-serif" font-size="19" fill="#29445C">SRS + API specification</text>
+<text x="118" y="303" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Endpoint contracts, auth,</text>
+<text x="118" y="341" font-family="Arial,sans-serif" font-size="19" fill="#29445C">fixtures, and constraints</text>
+<rect x="530" y="150" width="360" height="260" rx="24" fill="#EAF7F5" stroke="#178377" stroke-width="3" filter="url(#shadow)"/>
+<circle cx="572" cy="193" r="24" fill="#178377"/><text x="572" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">2</text>
+<text x="608" y="201" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17324D">AI proposes cases</text>
+<text x="558" y="265" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Partitions and boundaries</text>
+<text x="558" y="303" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Setup, request, and oracle</text>
+<text x="558" y="341" font-family="Arial,sans-serif" font-size="19" fill="#29445C">ideas traceable to requirements</text>
+<rect x="970" y="150" width="360" height="260" rx="24" fill="#FFF4E5" stroke="#B36A13" stroke-width="3" filter="url(#shadow)"/>
+<circle cx="1012" cy="193" r="24" fill="#B36A13"/><text x="1012" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">3</text>
+<text x="1048" y="201" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17324D">Human audit</text>
+<text x="998" y="265" font-family="Arial,sans-serif" font-size="19" fill="#29445C">VALID / INVALID / INCOMPLETE</text>
+<text x="998" y="303" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Cite the test basis</text>
+<text x="998" y="341" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Keep provisional items visible</text>
+<rect x="1410" y="150" width="360" height="260" rx="24" fill="#F3EEFF" stroke="#7153A2" stroke-width="3" filter="url(#shadow)"/>
+<circle cx="1452" cy="193" r="24" fill="#7153A2"/><text x="1452" y="201" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">4</text>
+<text x="1488" y="201" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17324D">Review and improve</text>
+<text x="1438" y="265" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Clarify gaps and fix oracles</text>
+<text x="1438" y="303" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Adopt or rewrite cases</text>
+<text x="1438" y="341" font-family="Arial,sans-serif" font-size="19" fill="#29445C">At least 5 per API</text>
+<rect x="1410" y="625" width="360" height="260" rx="24" fill="#EAF7F5" stroke="#178377" stroke-width="3" filter="url(#shadow)"/>
+<circle cx="1452" cy="668" r="24" fill="#178377"/><text x="1452" y="676" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">5</text>
+<text x="1488" y="676" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17324D">Build artifacts</text>
+<text x="1438" y="740" font-family="Arial,sans-serif" font-size="19" fill="#29445C">JSON / CSV / workbook</text>
+<text x="1438" y="778" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Postman full + smoke</text>
+<text x="1438" y="816" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Traceable IDs and assertions</text>
+<rect x="970" y="625" width="360" height="260" rx="24" fill="#E9F2FF" stroke="#2463A6" stroke-width="3" filter="url(#shadow)"/>
+<circle cx="1012" cy="668" r="24" fill="#2463A6"/><text x="1012" y="676" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">6</text>
+<text x="1048" y="676" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17324D">Execute Newman</text>
+<text x="998" y="740" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Run against the local SUT</text>
+<text x="998" y="778" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Save raw JSON and console logs</text>
+<text x="998" y="816" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Generate HTML reports</text>
+<rect x="530" y="625" width="360" height="260" rx="24" fill="#FFF4E5" stroke="#B36A13" stroke-width="3" filter="url(#shadow)"/>
+<circle cx="572" cy="668" r="24" fill="#B36A13"/><text x="572" y="676" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">7</text>
+<text x="608" y="676" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17324D">Analyze results</text>
+<text x="558" y="740" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Compare expected vs actual</text>
+<text x="558" y="778" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Review every failed assertion</text>
+<text x="558" y="816" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Failures are not automatically bugs</text>
+<rect x="90" y="625" width="360" height="260" rx="24" fill="#FCEEF0" stroke="#A33B53" stroke-width="3" filter="url(#shadow)"/>
+<circle cx="132" cy="668" r="24" fill="#A33B53"/><text x="132" y="676" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">8</text>
+<text x="168" y="676" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17324D">Evidence and reports</text>
+<text x="118" y="740" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Document results and limits</text>
+<text x="118" y="778" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Report confirmed findings only</text>
+<text x="118" y="816" font-family="Arial,sans-serif" font-size="19" fill="#29445C">Update cases from evidence</text>
+<rect x="90" y="990" width="1620" height="62" rx="16" fill="#17324D"/><text x="900" y="1028" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="600" fill="#FFFFFF">Human review is required throughout. An assertion failure is evidence to investigate, not a confirmed defect by itself.</text>
+</svg>

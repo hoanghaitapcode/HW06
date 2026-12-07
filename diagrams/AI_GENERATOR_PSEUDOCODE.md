@@ -13,6 +13,6 @@ Validate unique IDs, coverage counts, header presence, and schema assertions.
 Execute against the local SUT; save raw output and HTML summary.
 Compare actual versus expected results and draft bug evidence for confirmed mismatches.
 
-## Student-drawn diagram
+## Flow diagram
 
-The assignment requires this diagram to be drawn by the student. Use the pseudocode above to draw boxes for Inputs, AI proposal, Human audit, Student additions, Collection generation, Execution, and Findings. Draw feedback arrows from audit to AI proposal and from findings to the test-case set. Save the student's own diagram as PNG in this folder before submission.
+An AI-assisted flow-diagram draft is available as `AI_GENERATOR_FLOW.png`, with editable source `AI_GENERATOR_FLOW.svg`. Review the labels and adapt or redraw it if the course rubric requires the student to create the final diagram independently. Do not describe the generated draft as student-authored without making that review/edit.
