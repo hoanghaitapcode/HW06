@@ -1,73 +1,58 @@
-# Candidate bug reports from Newman run
+# HW06 API test findings
 
-Test environment: local isolated copy of the course eShop SUT; fresh SQLite seed; run date 2026-12-07. The raw Newman result is results/raw/newman.json and the readable report is results/html/newman.html. These are issue drafts; the student should confirm each against the instructor's exact pool/spec language and file the final issues in the public GitHub repository.
+Test environment: isolated local eShop SUT with a fresh SQLite seed. Test date: 7 December 2026. Source results: `results/raw/newman.json` and `results/html/newman.html`.
 
-## BUG-01 — Authenticated user can escalate their role in profile update
-
-- Priority: Critical
-- Endpoint: PUT /api/users/me
-- Requirement: FR-04, SEC-06
-- Evidence: profile-019 returned HTTP 200 when the test user sent role=admin. A follow-up GET /api/users/me read back role=admin. Newman records both assertion failures.
-- Impact: A regular account can change its persisted role and gain administrative privileges.
-- Expected: Ignore or reject client-supplied role; persisted role stays user.
-- Actual: The route adds role to its UPDATE statement whenever req.body.role is present.
-- Source locator: sut/backend/server.js, route beginning near line 118.
-
-## BUG-02 — Coupon creation checks for a token but not an admin role
+## BUG-01 — Profile update allows role escalation
 
 - Priority: Critical
-- Endpoint: POST /api/admin/coupons
-- Requirement: FR-12, SEC-03
-- Evidence: admin_coupon-024 used the seeded non-admin user's valid JWT and received HTTP 200; the route created a coupon.
-- Impact: Any authenticated user can create coupons through the admin API.
-- Expected: Reject a valid non-admin token with HTTP 403 and make no change.
-- Actual: Middleware validates the token but the route does not authorize req.user.role.
-- Source locator: sut/backend/server.js, route beginning near line 457.
+- Endpoint: `PUT /api/users/me`
+- Requirement: SEC-06
+- Evidence: `profile-019` sent `role=admin` using a regular user token. The request returned HTTP 200 and a follow-up profile read returned `role=admin`.
+- Impact: A regular account can gain administrative privileges.
+- Expected: The profile endpoint must not allow the client to change `role`.
+- Actual: The role was persisted.
 
-## BUG-03 — Checkout stores the client-supplied order total
+## BUG-02 — Coupon creation accepts a non-admin token
 
 - Priority: Critical
-- Endpoint: POST /api/checkout
+- Endpoint: `POST /api/admin/coupons`
+- Requirements: FR-12, SEC-03
+- Evidence: `admin_coupon-024` used a seeded regular-user token. The API returned HTTP 200 and created a coupon.
+- Impact: A non-admin user can perform an admin operation.
+- Expected: Admin APIs require a valid token with `role=admin`.
+- Actual: The regular-user request succeeded.
+
+## BUG-03 — Checkout trusts the client-supplied total
+
+- Priority: Critical
+- Endpoint: `POST /api/checkout`
 - Requirement: FR-08
-- Evidence: checkout-004 sent total_amount=1 while the seeded cart contained a 30,000,000 item. The follow-up GET /api/orders/my-orders found the created order stored with total_amount=1 instead of 30,000,000. Other boundary values were also persisted as submitted.
-- Impact: A client can understate or manipulate the order amount.
-- Expected: Compute the total on the server from trusted product prices and cart quantities.
-- Actual: The route inserts total_amount directly from req.body.
-- Source locator: sut/backend/server.js, route beginning near line 297.
+- Evidence: `checkout-004` sent `total_amount=1` while the seeded cart contained a 30,000,000 item. The created order stored a total of 1.
+- Impact: A client can understate the order amount.
+- Expected: Calculate the payment total from the cart.
+- Actual: The submitted total was stored.
 
-## BUG-04 — Successful checkout does not clear the cart
+## BUG-04 — Cart remains populated after checkout
 
 - Priority: High
-- Endpoint: POST /api/checkout
-- Requirement: FR-08
-- Evidence: checkout-030 completed with HTTP 200; follow-up GET /api/cart returned the previously added cart item rather than an empty array.
-- Impact: The same items remain available after the order was placed and can be checked out again.
-- Expected: Clear the authenticated user's cart after successful checkout.
-- Actual: Checkout inserts an order but does not clear userCarts.
-- Source locator: sut/backend/server.js, route beginning near line 297.
+- Endpoint: `POST /api/checkout`
+- Evidence: `checkout-030` completed with HTTP 200. A following `GET /api/cart` returned the cart item.
+- Observed behavior: The cart remains populated after successful checkout.
 
-## BUG-05 — Profile update accepts invalid phone and missing profile values
+## BUG-05 — Profile update accepts an invalid phone number
 
 - Priority: High
-- Endpoint: PUT /api/users/me
+- Endpoint: `PUT /api/users/me`
 - Requirement: FR-04
-- Evidence: profile-003 through profile-007 sent invalid phone formats; the API returned HTTP 200. Invalid or missing profile values were also accepted, with cases recorded in the Newman report.
-- Impact: Invalid profile data is persisted; missing fields may overwrite existing values.
-- Expected: Validate phone format (starts with 0, 10–11 digits) and preserve valid existing data when an update is rejected.
-- Actual: The route writes supplied fields without validation and can write absent values as null.
-- Source locator: sut/backend/server.js, route beginning near line 118.
+- Evidence: `profile-003` through `profile-007` submitted invalid phone formats and received HTTP 200.
+- Expected: A valid phone number begins with `0` and contains 10-11 digits.
+- Actual: Invalid values were accepted.
 
-## BUG-06 — Coupon creation accepts invalid required fields and leaks a 500 for duplicates
+## BUG-06 — Coupon creation accepts invalid required fields
 
 - Priority: High
-- Endpoint: POST /api/admin/coupons
+- Endpoint: `POST /api/admin/coupons`
 - Requirement: FR-17
-- Evidence: missing/empty/unsupported/negative-value cases in admin_coupon-003 through admin_coupon-020 returned HTTP 200. Duplicate code in admin_coupon-005 returned HTTP 500 instead of a client validation response.
-- Impact: Invalid coupons can be stored, and duplicate-code conflicts surface as server errors.
-- Expected: Validate required fields and domain constraints before insert; return a controlled 4xx for duplicates.
-- Actual: The route inserts fields without validation; database errors are returned as 500.
-- Source locator: sut/backend/server.js, route beginning near line 457.
-
-## Needs student review before filing
-
-Some 400 status expectations are inferred from domain rules where the requirements do not name a precise HTTP status. Maximum address/code lengths and repeated-checkout behavior are not specified. Review those cases before treating their failures as bugs. A GitHub Issues screenshot is still required after the student files the confirmed issue drafts.
+- Evidence: Missing, empty, unsupported, and negative-value cases in `admin_coupon-003` through `admin_coupon-020` received HTTP 200. Duplicate coupon code in `admin_coupon-005` produced HTTP 500.
+- Expected: Coupon fields satisfy the required-field and value constraints, and coupon codes are unique.
+- Actual: Invalid values were accepted, and the duplicate caused a server error.
