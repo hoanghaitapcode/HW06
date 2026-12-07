@@ -13,7 +13,7 @@ This report tests one API from each course pool and avoids APIs the student prev
 
 The generated set contains 36 profile cases, 35 checkout cases, and 35 admin coupon cases. It includes input partitions and boundaries, authentication and role checks, security payloads, state-related checks, and response-schema assertions. The workbook is test-cases/HW06_Test_Cases.xlsx; machine-readable cases are in test-cases/test_cases.json and test-cases/test_cases.csv.
 
-Each case has an AI preliminary audit label. These are working classifications, not a substitute for the required student's independent review. Fifteen student-origin candidates are explicitly drafts requiring the student to edit/adopt them before claiming student authorship.
+Each case has an AI preliminary audit label. These are working classifications, not a substitute for review. The generated dataset includes 15 student-origin candidate labels; the student confirmed that adopting five cases per API is not required for this submission.
 
 ## Execution and results
 
@@ -25,8 +25,8 @@ The failures include confirmed mismatches and test expectations that need studen
 
 ## Postman features used
 
-The collection uses collection variables, bearer-token authentication, a collection-level pre-request script, test scripts, student-ID console logging, environment overrides at Newman invocation, setup requests, Newman CLI, JSON output, and the HTML Extra reporter. The cases are generated from machine-readable JSON and also exported as CSV. A hosted Postman monitor/mock server was not used because the exercise targets a local-only SUT. GitHub Actions is configured but has not been run remotely.
+The collection uses collection variables, bearer-token authentication, a collection-level pre-request script, test scripts, student-ID console logging, environment overrides at Newman invocation, setup requests, Newman CLI, JSON output, and the HTML Extra reporter. The cases are generated from machine-readable JSON and also exported as CSV. A hosted Postman monitor/mock server was not used because the exercise targets a local-only SUT. GitHub Actions completed successfully on the public repository: https://github.com/hoanghaitapcode/HW06/actions/runs/47737480115. The push-triggered run used the default smoke suite.
 
 ## Security and limitations
 
-The collection sends X-Student-Id on every request and logs the value in the Newman console. The SUT source contains an educational JWT secret and seeded accounts, so use only this local copy and keep local environment files private. API tests cannot establish UI escaping behavior; stored HTML payloads need a UI follow-up. Newman JSON/HTML artifacts are under results. Student screenshots of the Postman UI, GitHub issues, and remote CI runs remain to be captured.
+The collection sends X-Student-Id on every request and logs the value in the Newman console. The SUT source contains an educational JWT secret and seeded accounts, so use only this local copy and keep local environment files private. API tests cannot establish UI escaping behavior; stored HTML payloads need a UI follow-up. Newman JSON/HTML artifacts are under results. The GitHub Actions success screenshot is included in the submission evidence folder. Student review of candidate findings and any resulting issue-page screenshots remain to be completed if issues are filed.

@@ -18,7 +18,8 @@ This repository contains an isolated HW06 project for three APIs, one from each 
 | Candidate findings | 6 grouped issue drafts; each requires student confirmation before filing |
 | AI audit | Completed; its 17 `INCOMPLETE` verdicts mark individual artifacts that still need review/evidence, not an unfinished audit |
 | Diagram | AI-assisted flow diagram draft in `diagrams/`; review/adapt it before claiming it as student-authored |
-| Demo video | Add the unlisted video link after recording |
+| GitHub Actions | Success on main: https://github.com/hoanghaitapcode/HW06/actions/runs/47737480115 |
+| Demo video | Add the unlisted demo link if required by the course; it need not focus on AI agents |
 | Git history | `reports/GIT_COMMIT_LOG.txt` |
 
 A failed assertion is not automatically a defect. Review the raw and HTML reports against the course requirements before treating any finding as confirmed. The full and smoke results are under `results/`.
@@ -61,8 +62,8 @@ Fill the score column only after reviewing the instructor's rubric and completin
 ## Remaining student actions
 
 - Review the individual artifacts marked `INCOMPLETE` in the completed AI audit, keeping the verdicts unchanged unless your review justifies a correction.
-- Personally review/adopt the five candidate cases per API and only label them student-authored if that is accurate.
+- No requirement to adopt five cases per API, per the student’s confirmation.
 - Review the AI-assisted diagram and adapt or redraw it if the course requires a personally authored diagram.
-- After this push, verify the public repository, run GitHub Actions, and capture genuine run evidence/screenshots if required. The workflow is configured but has not yet been executed on GitHub.
+- GitHub Actions has run successfully on `main`; keep the run page/screenshot as CI evidence. The displayed Node.js deprecation warning did not fail the run.
 - Verify each candidate bug against the course requirements; file only confirmed issues and capture issue-page evidence if any are filed.
-- Record the demo video, add its unlisted link, complete any personal disclosure/signature fields in the audit, finish the self-assessment, export any required final PDFs, package the submission, and submit it through Moodle.
+- If the course requires a demo video, record it and add its unlisted link. Complete any personal disclosure/signature fields in the audit, finish the self-assessment, export the final PDFs, package the submission, and submit it through Moodle.
