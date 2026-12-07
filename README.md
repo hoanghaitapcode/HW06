@@ -15,7 +15,8 @@ This workspace contains a local HW06 project for three APIs: profile update (Poo
 | Case-level result | 40 passed; 66 had at least one failing assertion |
 | Newman assertions | 302 passed; 72 failed |
 | Bug issue drafts | 6 grouped findings; student must validate and file |
-| Public GitHub repository | Pending creation and push |
+| Public GitHub repository | Pending creation and push; add URL here after publishing |
+| Git history export | reports/GIT_COMMIT_LOG.txt |
 | Student ID header | Postman collection adds X-Student-Id: 23120040 to requests |
 | Demo video | Student to record and add unlisted link |
 
