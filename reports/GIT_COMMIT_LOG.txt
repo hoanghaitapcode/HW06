@@ -1,3 +1,5 @@
+a833454 2026-12-07T10:25:15+07:00 23120040 <anhminsen111@gmail.com> Remove obsolete HW06 case adoption prompts
+159b1df 2026-12-07T10:20:11+07:00 23120040 <anhminsen111@gmail.com> Refresh HW06 submission commit history
 3f7532f 2026-12-07T10:20:01+07:00 23120040 <anhminsen111@gmail.com> Align HW06 submission documents with HW05 template
 41bb845 2026-12-07T09:58:08+07:00 23120040 <anhminsen111@gmail.com> Refresh exported commit history for HW06
 fb8fe4b 2026-12-07T09:57:55+07:00 23120040 <anhminsen111@gmail.com> Update HW06 submission status after CI success
