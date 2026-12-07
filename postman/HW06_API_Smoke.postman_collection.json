@@ -1,0 +1,326 @@
+{
+  "info": {
+    "name": "23120040_HW06_API_Smoke",
+    "description": "HW06 API tests. Local execution is limited to the isolated educational eShop SUT. Every request carries X-Student-Id.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "studentId",
+      "value": "23120040"
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "userPassword",
+      "value": ""
+    },
+    {
+      "key": "adminPassword",
+      "value": ""
+    },
+    {
+      "key": "expiredToken",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6InVzZXIiLCJleHAiOjF9.zG2FX6zN5zhGtWdI1e0AHVMg7iJ1llIIRT9vZbKCKIs"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({key:'X-Student-Id', value:pm.collectionVariables.get('studentId') || '23120040'});",
+          "console.log('X-Student-Id:', pm.collectionVariables.get('studentId') || '23120040');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Setup login: user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"test@eshop.com\",\"password\":\"{{userPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('User login succeeds',()=>pm.response.to.have.status(200));",
+              "if(pm.response.code===200) pm.collectionVariables.set('userToken',pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Setup login: admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"admin@eshop.com\",\"password\":\"{{adminPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Admin login succeeds',()=>pm.response.to.have.status(200));",
+              "if(pm.response.code===200) pm.collectionVariables.set('adminToken',pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Setup checkout cart",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/cart",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":1,\"name\":\"iPhone 15 Pro Max\",\"price\":30000000,\"quantity\":1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{userToken}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Cart fixture accepted',()=>pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "profile-001 — Valid complete profile update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/users/me",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"HW06 User\",\"shipping_address\":\"1 Test Street\",\"phone\":\"0912345678\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{userToken}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cid=\"profile-001\";",
+              "const expected=200;",
+              "pm.test(cid+' returns expected status '+expected,()=>pm.response.to.have.status(expected));",
+              "pm.test(cid+' response is JSON',()=>pm.response.to.be.json);",
+              "if(pm.response.code===200){",
+              "const b=pm.response.json();",
+              "if(\"profile\"==='checkout') pm.test(cid+' checkout response schema',()=>{pm.expect(b).to.have.property('orderId');pm.expect(b.orderId).to.be.a('number');});",
+              "else if(\"profile\"==='profile') pm.test(cid+' profile response schema',()=>pm.expect(b.message).to.eql('Profile updated'));",
+              "else pm.test(cid+' coupon response schema',()=>{pm.expect(b.message).to.eql('Coupon created');pm.expect(b.id).to.be.a('number');});",
+              "",
+              "",
+              "",
+              "",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "checkout-001 — Valid checkout with total from cart",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/checkout",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"total_amount\":30000000,\"shipping_address\":\"1 Test Street\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{userToken}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cid=\"checkout-001\";",
+              "const expected=200;",
+              "pm.test(cid+' returns expected status '+expected,()=>pm.response.to.have.status(expected));",
+              "pm.test(cid+' response is JSON',()=>pm.response.to.be.json);",
+              "if(pm.response.code===200){",
+              "const b=pm.response.json();",
+              "if(\"checkout\"==='checkout') pm.test(cid+' checkout response schema',()=>{pm.expect(b).to.have.property('orderId');pm.expect(b.orderId).to.be.a('number');});",
+              "else if(\"checkout\"==='profile') pm.test(cid+' profile response schema',()=>pm.expect(b.message).to.eql('Profile updated'));",
+              "else pm.test(cid+' coupon response schema',()=>{pm.expect(b.message).to.eql('Coupon created');pm.expect(b.id).to.be.a('number');});",
+              "if(b.orderId) pm.sendRequest({url:pm.collectionVariables.get('baseUrl')+'/api/orders/my-orders',method:'GET',header:{Authorization:'Bearer '+pm.collectionVariables.get('userToken'),'X-Student-Id':pm.collectionVariables.get('studentId')}},(e,r)=>{pm.test(cid+' persisted order total is calculated by server',()=>{pm.expect(e).to.eql(null);const order=r.json().find(x=>x.id===b.orderId);pm.expect(order,'created order').to.exist;pm.expect(order.total_amount).to.eql(30000000);});pm.test(cid+' order starts pending and belongs to current user',()=>{const order=r.json().find(x=>x.id===b.orderId);pm.expect(order.status).to.eql('pending');pm.expect(order.user_id).to.eql(2);});});",
+              "",
+              "",
+              "",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "admin_coupon-001 — Admin creates valid percent coupon",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/admin/coupons",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\":\"HW06P001\",\"type\":\"percent\",\"discount_value\":10,\"min_order_amount\":0,\"expired_at\":\"2099-12-31\",\"max_uses_per_user\":1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{adminToken}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cid=\"admin_coupon-001\";",
+              "const expected=200;",
+              "pm.test(cid+' returns expected status '+expected,()=>pm.response.to.have.status(expected));",
+              "pm.test(cid+' response is JSON',()=>pm.response.to.be.json);",
+              "if(pm.response.code===200){",
+              "const b=pm.response.json();",
+              "if(\"admin_coupon\"==='checkout') pm.test(cid+' checkout response schema',()=>{pm.expect(b).to.have.property('orderId');pm.expect(b.orderId).to.be.a('number');});",
+              "else if(\"admin_coupon\"==='profile') pm.test(cid+' profile response schema',()=>pm.expect(b.message).to.eql('Profile updated'));",
+              "else pm.test(cid+' coupon response schema',()=>{pm.expect(b.message).to.eql('Coupon created');pm.expect(b.id).to.be.a('number');});",
+              "",
+              "",
+              "",
+              "",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
