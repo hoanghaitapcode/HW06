@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+*.sqlite
+*.sqlite-journal
+*.inspect.ndjson
+*-preview.png
+reports/rendered/
+postman/local.environment.json
+evidence/private/
+*.log
